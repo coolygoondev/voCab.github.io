@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutzerklärung / Privacy Policy – voCab.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #171a23;
+            --surface-high: #1f2430;
+            --ink: #eceef6;
+            --muted: #9da4bb;
+            --accent: #2ce09b;
+            --accent-on: #042b1c;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(rgba(236, 238, 246, 0.07) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--ink);
+            padding: 28px 16px;
+            line-height: 1.65;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 32px;
+        }
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        .brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--ink);
+        }
+        .dot { color: var(--accent); }
+        .lang-switch {
+            display: inline-flex;
+            background: var(--surface-high);
+            padding: 4px;
+            border-radius: 999px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            padding: 7px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .lang-btn.active { background: var(--accent); color: var(--accent-on); }
+        h1 { font-family: 'Outfit', sans-serif; font-size: 2rem; margin: 0 0 10px 0; letter-spacing: -0.02em; }
+        h2 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; color: var(--accent); margin: 24px 0 8px 0; }
+        p, li { color: #d5d9e7; }
+        ul { padding-left: 20px; margin: 6px 0 12px 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .badge {
+            display: inline-block;
+            background: rgba(44, 224, 155, 0.14);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        .hidden { display: none; }
+        .footer-links {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="top">
+            <a class="brand" href="index.html">voCab<span class="dot">.</span></a>
+            <div class="lang-switch" role="tablist">
+                <button class="lang-btn active" onclick="setLang('de')">DE</button>
+                <button class="lang-btn" onclick="setLang('en')">EN</button>
+            </div>
+        </div>
+
+        <section id="lang-de">
+            <span class="badge">Stand: Dezember 2026 · Offline-first</span>
+            <h1>Datenschutzerklärung<span class="dot">.</span></h1>
+            <p>Der Schutz deiner Daten ist uns wichtig. <strong>voCab.</strong> funktioniert vollständig ohne eigenes Benutzerkonto, ohne Werbung und ohne Tracking- oder Analyse-Server.</p>
+
+            <h2>1. Lokale Datenspeicherung</h2>
+            <p>Alle Vokabeln, Lernfortschritte (SM-2), eigene Packs, Einstellungen und Streaks werden ausschließlich lokal auf deinem Gerät (Room-Datenbank &amp; DataStore) gespeichert. Es findet keine Übertragung an eigene Server statt. Die App-Einstellungen (inkl. eines optionalen API-Keys) sind vom automatischen Google-Backup ausgeschlossen.</p>
+
+            <h2>2. Kamera &amp; Foto-Scan (Offline-OCR &amp; QR)</h2>
+            <ul>
+                <li>Die Kamera-Berechtigung wird nur aktiv genutzt, wenn du den Foto-Scan oder QR-Scanner öffnest.</li>
+                <li>Standardmäßig läuft die Texterkennung <strong>100 % offline</strong> auf deinem Gerät über Google ML Kit Text Recognition. Es werden dabei keine Fotos an uns oder externe Server gesendet.</li>
+            </ul>
+
+            <h2>3. Optionaler Gemini KI-Scan (BYOK – eigener API-Key)</h2>
+            <p>Wenn du in den Einstellungen oder im Foto-Scan freiwillig deinen <strong>eigenen Google Gemini API-Key</strong> hinterlegst und die KI-Scan-Option bzw. den Beispielsatz-Generator aktiv nutzt, wird das jeweilige Foto bzw. Wort direkt von deinem Gerät an die Google Gemini API (Google LLC) übertragen. Es gelten die Datenschutzbestimmungen von Google. Der Key verbleibt ausschließlich lokal auf deinem Gerät und wird beim JSON-Export nicht mitexportiert.</p>
+
+            <h2>4. In-App-Käufe (voCab. Pro)</h2>
+            <p>Käufe und Abonnements für <em>voCab. Pro</em> werden ausschließlich über <strong>Google Play Billing</strong> (Google Ireland Limited) abgewickelt. Wir erhalten keinen Zugriff auf Zahlungs- oder Kontodaten.</p>
+
+            <h2>5. Benachrichtigungen &amp; Berechtigungen</h2>
+            <p>Tägliche Lern-Erinnerungen werden rein lokal am Gerät geplant (inkl. <code>RECEIVE_BOOT_COMPLETED</code> nach Neustart). Es werden keine Push-Tracking-IDs erstellt.</p>
+
+            <h2>6. Datenlöschung &amp; Rechte</h2>
+            <p>Du kannst deine Daten jederzeit direkt in der App löschen (einzelne Wörter, alle Wörter oder Packs) oder durch Deinstallieren bzw. Löschen der App-Daten in Android vollständig entfernen. Bei Fragen zum Datenschutz (DSGVO) erreiche uns unter:</p>
+            <p>E-Mail: <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a></p>
+        </section>
+
+        <section id="lang-en" class="hidden">
+            <span class="badge">Updated: December 2026 · Offline-first</span>
+            <h1>Privacy Policy<span class="dot">.</span></h1>
+            <p>Your privacy matters. <strong>voCab.</strong> works without any user account, without ads, and without tracking or analytics servers.</p>
+
+            <h2>1. Local Data Storage</h2>
+            <p>All vocabulary entries, SM-2 learning progress, custom packs, settings, and streaks are stored locally on your device (Room database &amp; DataStore). Nothing is sent to our servers. App preferences (including an optional API key) are excluded from Google Auto-Backup.</p>
+
+            <h2>2. Camera &amp; Photo Scan (Offline OCR &amp; QR)</h2>
+            <ul>
+                <li>Camera permission is used only when you actively open the Photo Scanner or QR Scanner.</li>
+                <li>By default, text recognition runs <strong>100% offline</strong> on your device using Google ML Kit Text Recognition. No images are uploaded.</li>
+            </ul>
+
+            <h2>3. Optional Gemini AI Scan (BYOK)</h2>
+            <p>If you voluntarily enter your <strong>own Google Gemini API key</strong> and actively trigger a Gemini AI scan or example sentence generator, the selected image or word is sent directly from your device to Google's Gemini API under Google's privacy policy. Your API key is stored locally only and excluded from JSON backups.</p>
+
+            <h2>4. In-App Purchases (voCab. Pro)</h2>
+            <p>Purchases and subscriptions for <em>voCab. Pro</em> are processed solely by <strong>Google Play Billing</strong>. We never see or store your payment details.</p>
+
+            <h2>5. Notifications &amp; Permissions</h2>
+            <p>Daily study reminders are scheduled locally on your device only (including rescheduling after reboot). No push tracking tokens are generated.</p>
+
+            <h2>6. Data Deletion &amp; Contact</h2>
+            <p>You can delete your data anytime inside the app or by uninstalling / clearing app data in Android settings. For privacy inquiries (GDPR), contact:</p>
+            <p>Email: <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a></p>
+        </section>
+
+        <div class="footer-links">
+            <a href="index.html">← Übersicht</a>
+            <a href="impressum.html">Impressum / Legal Notice →</a>
+        </div>
+    </main>
+
+    <script>
+        function setLang(lang) {
+            const de = document.getElementById('lang-de');
+            const en = document.getElementById('lang-en');
+            const btns = document.querySelectorAll('.lang-btn');
+            const isDe = lang === 'de';
+            de.classList.toggle('hidden', !isDe);
+            en.classList.toggle('hidden', isDe);
+            btns[0].classList.toggle('active', isDe);
+            btns[1].classList.toggle('active', !isDe);
+            document.documentElement.lang = isDe ? 'de' : 'en';
+        }
+    </script>
+</body>
+</html>

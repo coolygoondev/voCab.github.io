@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressum – voCab.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #171a23;
+            --surface-high: #1f2430;
+            --ink: #eceef6;
+            --muted: #9da4bb;
+            --accent: #2ce09b;
+            --accent-on: #042b1c;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(rgba(236, 238, 246, 0.07) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--ink);
+            padding: 28px 16px;
+            line-height: 1.65;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 32px;
+        }
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        .brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--ink);
+        }
+        .dot { color: var(--accent); }
+        .lang-switch {
+            display: inline-flex;
+            background: var(--surface-high);
+            padding: 4px;
+            border-radius: 999px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            padding: 7px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: background 0.2s, color 0.2s;
+        }
+        .lang-btn.active { background: var(--accent); color: var(--accent-on); }
+        h1 { font-family: 'Outfit', sans-serif; font-size: 2rem; margin: 0 0 10px 0; letter-spacing: -0.02em; }
+        h2 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; color: var(--accent); margin: 26px 0 8px 0; }
+        p { color: #d5d9e7; margin: 0 0 12px 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .placeholder {
+            background: rgba(245, 183, 49, 0.14);
+            color: #f5b731;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 0.92em;
+        }
+        .hidden { display: none; }
+        .footer-links {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="top">
+            <a class="brand" href="index.html">voCab<span class="dot">.</span></a>
+            <div class="lang-switch" role="tablist">
+                <button class="lang-btn active" onclick="setLang('de')">DE</button>
+                <button class="lang-btn" onclick="setLang('en')">EN</button>
+            </div>
+        </div>
+
+        <section id="lang-de">
+            <h1>Impressum<span class="dot">.</span></h1>
+            <p>Informationspflicht gemäß § 5 E-Commerce-Gesetz (ECG) und Offenlegungspflicht gemäß § 25 Mediengesetz (Österreich).</p>
+
+            <h2>Betreiber &amp; Kontakt</h2>
+            <p>
+                <strong><span class="placeholder">[Vollständiger Name des Betreibers / Erziehungsberechtigten]</span></strong><br>
+                <span class="placeholder">[Straße &amp; Hausnummer]</span><br>
+                <span class="placeholder">[PLZ]</span> Mattersburg, Österreich<br>
+                E-Mail: <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a>
+            </p>
+            <p style="font-size:0.9rem;color:#9da4bb;">
+                <em>Hinweis vor Veröffentlichung: Gelbe Platzhalter vor dem Hochladen durch die echten Daten ersetzen (bei Minderjährigen bzw. Play-Console-Kontoinhaber:in in der Regel der Name und die ladungsfähige Anschrift des/der Erziehungsberechtigten). Bei kommerzieller Nutzung / voCab. Pro ggf. zusätzlich Unternehmensgegenstand, UID/Gewerbebehörde prüfen.</em>
+            </p>
+
+            <h2>App-Projekt</h2>
+            <p><strong>voCab.</strong> – Offline-first Vokabeltrainer für Android.<br>
+            Bezahlfunktionen (<em>voCab. Pro</em>) werden ausschließlich über Google Play Billing abgewickelt.</p>
+
+            <h2>Haftungsausschluss</h2>
+            <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+
+            <h2>Urheberrecht</h2>
+            <p>Die erstellten Inhalte, Texte, Layouts und Quellcodes unterliegen dem österreichischen Urheberrecht. Eine Vervielfältigung oder Verwertung außerhalb der gesetzlichen Grenzen bedarf der schriftlichen Zustimmung.</p>
+        </section>
+
+        <section id="lang-en" class="hidden">
+            <h1>Legal Notice<span class="dot">.</span></h1>
+            <p>Information pursuant to Section 5 of the Austrian E-Commerce Act (ECG) and disclosure requirements under Section 25 of the Austrian Media Act.</p>
+
+            <h2>Operator &amp; Contact</h2>
+            <p>
+                <strong><span class="placeholder">[Full legal name of operator / legal guardian]</span></strong><br>
+                <span class="placeholder">[Street &amp; house number]</span><br>
+                <span class="placeholder">[ZIP]</span> Mattersburg, Austria<br>
+                Email: <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a>
+            </p>
+
+            <h2>App Information</h2>
+            <p><strong>voCab.</strong> – Offline-first vocabulary trainer for Android.<br>
+            Paid features (<em>voCab. Pro</em>) are processed exclusively via Google Play Billing.</p>
+
+            <h2>Disclaimer</h2>
+            <p>Despite careful review, we assume no liability for the content of external links. The operators of linked pages are solely responsible for their content.</p>
+
+            <h2>Copyright</h2>
+            <p>All content, designs, and source code created for this app are protected under Austrian copyright law. Any reproduction or commercial reuse outside legal limits requires written consent.</p>
+        </section>
+
+        <div class="footer-links">
+            <a href="index.html">← Übersicht</a>
+            <a href="privacy.html">Datenschutzerklärung / Privacy Policy →</a>
+        </div>
+    </main>
+
+    <script>
+        function setLang(lang) {
+            const de = document.getElementById('lang-de');
+            const en = document.getElementById('lang-en');
+            const btns = document.querySelectorAll('.lang-btn');
+            const isDe = lang === 'de';
+            de.classList.toggle('hidden', !isDe);
+            en.classList.toggle('hidden', isDe);
+            btns[0].classList.toggle('active', isDe);
+            btns[1].classList.toggle('active', !isDe);
+            document.documentElement.lang = isDe ? 'de' : 'en';
+        }
+    </script>
+</body>
+</html>

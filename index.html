@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>voCab. – Legal &amp; Info</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #171a23;
+            --surface-high: #1f2430;
+            --ink: #eceef6;
+            --muted: #9da4bb;
+            --accent: #2ce09b;
+            --accent-on: #042b1c;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(rgba(236, 238, 246, 0.07) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+        .card {
+            max-width: 520px;
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 32px;
+        }
+        .brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.02em;
+        }
+        .dot { color: var(--accent); }
+        p { color: var(--muted); line-height: 1.55; margin: 0 0 24px 0; }
+        .links { display: flex; flex-direction: column; gap: 10px; }
+        .link-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: var(--ink);
+            background: var(--surface-high);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px 18px;
+            font-weight: 500;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+        .link-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+        .link-btn span.arrow { color: var(--accent); font-weight: 700; }
+        .foot { margin-top: 22px; font-size: 0.85rem; color: var(--muted); }
+        .foot a { color: var(--accent); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <h1 class="brand">voCab<span class="dot">.</span></h1>
+        <p>Offline-first Vokabeltrainer für Android · Rechtliche Informationen &amp; Datenschutz / Legal Notice &amp; Privacy.</p>
+        <div class="links">
+            <a class="link-btn" href="impressum.html">
+                <span>Impressum / Legal Notice</span>
+                <span class="arrow">→</span>
+            </a>
+            <a class="link-btn" href="privacy.html">
+                <span>Datenschutzerklärung / Privacy Policy</span>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+        <div class="foot">
+            Kontakt: <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a>
+        </div>
+    </main>
+</body>
+</html>
