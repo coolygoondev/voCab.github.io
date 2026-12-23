@@ -5,11 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>voCab. – Ruhig Vokabeln lernen. Offline-first.</title>
     <meta name="description" content="voCab. ist der ruhige, werbefreie Offline-first Vokabeltrainer für Android mit SM-2, Foto-Scan, QR-Sharing, 34+ Sprachen und Prüfungsmodus.">
-    <meta property="og:title" content="voCab. – Offline-first Vokabeltrainer">
+    <link rel="canonical" href="https://vo-cab.xyz/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="voCab. – Offline-first Vokabeltrainer für Android">
     <meta property="og:description" content="SM-2, 6 Testmodi, Foto-Scan, QR-Sharing, 34+ Weltsprachen & Prüfungsmodus. Keine Werbung, kein Tracking.">
     <meta property="og:url" content="https://vo-cab.xyz/">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#0f1117">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "voCab.",
+      "alternateName": ["voCab", "voCab App", "voCab Vokabeltrainer"],
+      "operatingSystem": "Android 10+",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://vo-cab.xyz/",
+      "description": "Ruhiger, werbefreier Offline-first Vokabeltrainer für Android mit SM-2 Spaced Repetition, Foto-Scan, QR-Sharing, 34+ Weltsprachen und Prüfungsmodus.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -452,6 +471,53 @@
             background: var(--green);
             color: #ffffff;
         }
+        .deck-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 254px;
+            border-radius: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+        }
+        .deck-overlay.retry {
+            border-color: rgba(245, 183, 49, 0.35);
+            background: linear-gradient(180deg, rgba(245, 183, 49, 0.08), var(--surface) 60%);
+        }
+        .deck-overlay.done {
+            border-color: rgba(44, 224, 155, 0.35);
+            background: linear-gradient(180deg, rgba(44, 224, 155, 0.09), var(--surface) 60%);
+        }
+        .deck-overlay h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            margin: 0;
+        }
+        .deck-overlay p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin: 0 0 6px 0;
+            max-width: 270px;
+        }
+        .retry-pill {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--gold-dim);
+            color: var(--gold);
+            border: 1px solid var(--gold-border);
+        }
 
         /* Sections */
         section.block { padding: 54px 0; }
@@ -677,7 +743,7 @@
                             <div class="face face-front">
                                 <div class="card-top">
                                     <span class="card-tag"><span class="eyebrow-dot" id="cardDot"></span> <span id="cardNum">#01/04 · DEMO</span></span>
-                                    <span>EN</span>
+                                    <span class="retry-pill hidden" id="retryBadge" data-de="Wiederholung" data-en="Retry">Wiederholung</span>
                                 </div>
                                 <div class="card-word" id="cardFront">serendipity</div>
                                 <div class="card-hint" data-de="Tippen zum Aufdecken · Wischen zum Bewerten" data-en="Tap to flip · Swipe to rate">Tippen zum Aufdecken · Wischen zum Bewerten</div>
@@ -695,6 +761,20 @@
                                 <div class="card-hint" data-de="Rechts wischen = Gewusst · Links = Nochmal" data-en="Swipe right = Got it · Left = Again">Rechts wischen = Gewusst · Links = Nochmal</div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="deck-overlay retry hidden" id="retryOverlay">
+                        <span class="retry-pill" id="retryCountPill">1 Karte</span>
+                        <h3 data-de="Wiederholungsrunde" data-en="Retry Round">Wiederholungsrunde</h3>
+                        <p data-de="Alles, was du links gewischt hast, kommt direkt nochmal – bis wirklich jedes Wort sitzt." data-en="Every card you swiped left comes right back — until every single word sticks.">Alles, was du links gewischt hast, kommt direkt nochmal – bis wirklich jedes Wort sitzt.</p>
+                        <button class="btn btn-primary btn-sm" onclick="startRetryRound()" data-de="Nochmal üben →" data-en="Practice again →">Nochmal üben →</button>
+                    </div>
+
+                    <div class="deck-overlay done hidden" id="doneOverlay">
+                        <span class="eyebrow-dot" style="width:12px;height:12px;"></span>
+                        <h3 data-de="Alle sitzen!" data-en="All done!">Alle sitzen!</h3>
+                        <p id="doneStats">100 % beim ersten Versuch · 0 Wiederholungen</p>
+                        <button class="btn btn-secondary btn-sm" onclick="restartDemo()" data-de="Demo neu starten" data-en="Restart demo">Demo neu starten</button>
                     </div>
                 </div>
 
@@ -819,15 +899,21 @@
     </footer>
 
     <script>
-        const cards = [
+        const baseCards = [
             { front: 'serendipity', back: 'glückliche Fügung', article: 'die', pill: 'pill-die', color: '#f472b6', ex: '“Finding that café was pure serendipity.”' },
             { front: 'wanderlust', back: 'Fernweh', article: 'das', pill: 'pill-das', color: '#34d399', ex: '“Her wanderlust took her across Japan.”' },
             { front: 'weltschmerz', back: 'Weltschmerz', article: 'der', pill: 'pill-der', color: '#60a5fa', ex: '“A quiet evening filled with weltschmerz.”' },
             { front: 'to improve', back: 'verbessern', article: null, pill: '', color: '#2ce09b', ex: '“Practice daily to improve steadily.”' }
         ];
 
-        let idx = 0;
-        let reviewed = 0;
+        let uiLang = 'de';
+        let queue = [...baseCards];
+        let missedQueue = [];
+        let totalInRound = baseCards.length;
+        let completedInRound = 0;
+        let isRetryRound = false;
+        let retryRoundsCount = 0;
+        let firstAttemptCorrect = 0;
         let isFlipped = false;
         let isDragging = false;
         let isAnimating = false;
@@ -853,14 +939,34 @@
         const btnNo = document.getElementById('btnNo');
         const btnOk = document.getElementById('btnOk');
         const barFill = document.getElementById('deckBarFill');
+        const retryOverlay = document.getElementById('retryOverlay');
+        const doneOverlay = document.getElementById('doneOverlay');
+        const retryBadge = document.getElementById('retryBadge');
+        const deckActions = document.getElementById('deckActions');
 
         function pad2(n) { return String(n).padStart(2, '0'); }
 
         function renderCard() {
-            const c = cards[idx];
-            document.getElementById('deckNow').textContent = pad2(idx + 1);
-            document.getElementById('deckTot').textContent = '/ ' + pad2(cards.length);
-            document.getElementById('cardNum').textContent = `#${pad2(idx + 1)}/${pad2(cards.length)} · DEMO`;
+            const hasMore = queue.length > 0;
+            const c = queue[0];
+            cardEl.classList.toggle('hidden', !hasMore);
+            deckActions.classList.toggle('hidden', !hasMore);
+            ghost1.classList.toggle('hidden', queue.length < 2);
+            ghost2.classList.toggle('hidden', queue.length < 3);
+
+            if (!hasMore) {
+                barFill.style.width = '100%';
+                return;
+            }
+
+            retryOverlay.classList.add('hidden');
+            doneOverlay.classList.add('hidden');
+            retryBadge.classList.toggle('hidden', !isRetryRound);
+
+            const num = completedInRound + 1;
+            document.getElementById('deckNow').textContent = pad2(num);
+            document.getElementById('deckTot').textContent = '/ ' + pad2(totalInRound);
+            document.getElementById('cardNum').textContent = `#${pad2(num)}/${pad2(totalInRound)} · DEMO`;
             document.getElementById('cardFront').textContent = c.front;
             document.getElementById('cardBack').textContent = c.back;
             document.getElementById('cardExample').textContent = c.ex;
@@ -874,8 +980,30 @@
             } else {
                 art.style.display = 'none';
             }
-            const pct = ((reviewed % cards.length) / cards.length) * 100;
-            barFill.style.width = `${pct}%`;
+            barFill.style.width = `${(completedInRound / Math.max(1, totalInRound)) * 100}%`;
+        }
+
+        function startRetryRound() {
+            queue = [...missedQueue];
+            missedQueue = [];
+            totalInRound = queue.length;
+            completedInRound = 0;
+            isRetryRound = true;
+            retryRoundsCount += 1;
+            setFlipped(false);
+            renderCard();
+        }
+
+        function restartDemo() {
+            queue = [...baseCards];
+            missedQueue = [];
+            totalInRound = baseCards.length;
+            completedInRound = 0;
+            isRetryRound = false;
+            retryRoundsCount = 0;
+            firstAttemptCorrect = 0;
+            setFlipped(false);
+            renderCard();
         }
 
         function setFlipped(next) {
@@ -949,12 +1077,12 @@
             applyDragVisuals(target);
 
             setTimeout(() => {
-                reviewed += 1;
-                idx = (idx + 1) % cards.length;
-                setFlipped(false);
-                renderCard();
+                const answered = queue.shift();
+                completedInRound += 1;
+                if (!isRetryRound && isRight) firstAttemptCorrect += 1;
+                if (!isRight && answered) missedQueue.push(answered);
 
-                // Reset instantly slightly scaled down, then pop cleanly in!
+                setFlipped(false);
                 cardEl.style.transition = 'none';
                 ghost1.style.transition = 'none';
                 ghost2.style.transition = 'none';
@@ -965,6 +1093,28 @@
                 ghost1.style.opacity = '0.65';
                 ghost2.style.transform = 'translateY(20px) scale(0.89)';
                 ghost2.style.opacity = '0.34';
+
+                if (queue.length === 0) {
+                    renderCard();
+                    barFill.style.background = missedQueue.length > 0 ? 'var(--gold)' : 'var(--accent)';
+                    if (missedQueue.length > 0) {
+                        const n = missedQueue.length;
+                        document.getElementById('retryCountPill').textContent = uiLang === 'de'
+                            ? `${n} ${n === 1 ? 'Karte' : 'Karten'}`
+                            : `${n} ${n === 1 ? 'card' : 'cards'}`;
+                        retryOverlay.classList.remove('hidden');
+                    } else {
+                        const acc = Math.round((firstAttemptCorrect / baseCards.length) * 100);
+                        document.getElementById('doneStats').textContent = uiLang === 'de'
+                            ? `${acc} % beim ersten Versuch · ${retryRoundsCount} Wiederholungsrunde(n)`
+                            : `${acc}% on first try · ${retryRoundsCount} retry round(s)`;
+                        doneOverlay.classList.remove('hidden');
+                    }
+                    isAnimating = false;
+                    return;
+                }
+
+                renderCard();
                 cardEl.style.transform = 'translate3d(0, 6px, 0) scale(0.965)';
                 cardEl.style.opacity = '0.78';
 
@@ -975,7 +1125,7 @@
                         cardEl.style.opacity = '1';
                         setTimeout(() => {
                             cardEl.style.transition = '';
-                            barFill.style.background = 'var(--accent)';
+                            barFill.style.background = isRetryRound ? 'var(--gold)' : 'var(--accent)';
                             isAnimating = false;
                         }, 190);
                     });
@@ -1053,6 +1203,7 @@
         cardEl.addEventListener('pointercancel', endDrag);
 
         function setLang(lang) {
+            uiLang = lang;
             const isDe = lang === 'de';
             document.documentElement.lang = isDe ? 'de' : 'en';
             const btns = document.querySelectorAll('.lang-btn');
