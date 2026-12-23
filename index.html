@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>voCab. – Legal &amp; Info</title>
+    <title>voCab. – Ruhig Vokabeln lernen. Offline-first.</title>
+    <meta name="description" content="voCab. ist der ruhige, werbefreie Offline-first Vokabeltrainer für Android mit SM-2, Foto-Scan, QR-Sharing, 34+ Sprachen und Prüfungsmodus.">
+    <meta property="og:title" content="voCab. – Offline-first Vokabeltrainer">
+    <meta property="og:description" content="SM-2, 6 Testmodi, Foto-Scan, QR-Sharing, 34+ Weltsprachen & Prüfungsmodus. Keine Werbung, kein Tracking.">
+    <meta property="og:url" content="https://vo-cab.xyz/">
+    <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #0f1117;
@@ -15,77 +20,655 @@
             --ink: #eceef6;
             --muted: #9da4bb;
             --accent: #2ce09b;
+            --accent-dim: rgba(44, 224, 155, 0.14);
             --accent-on: #042b1c;
+            --gold: #f5b731;
+            --gold-dim: rgba(245, 183, 49, 0.14);
+            --gold-border: rgba(245, 183, 49, 0.35);
+            --der: #60a5fa;
+            --die: #f472b6;
+            --das: #34d399;
             --border: rgba(255, 255, 255, 0.08);
         }
+
         * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             margin: 0;
-            min-height: 100vh;
             font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
             background-color: var(--bg);
-            background-image: radial-gradient(rgba(236, 238, 246, 0.07) 1px, transparent 1px);
-            background-size: 20px 20px;
+            background-image: radial-gradient(rgba(236, 238, 246, 0.075) 1px, transparent 1px);
+            background-size: 22px 22px;
             color: var(--ink);
+            line-height: 1.6;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+        .dot { color: var(--accent); }
+        .hidden { display: none !important; }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(15, 17, 23, 0.78);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav {
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
-        }
-        .card {
-            max-width: 520px;
-            width: 100%;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 28px;
-            padding: 32px;
+            justify-content: space-between;
+            height: 68px;
+            gap: 16px;
         }
         .brand {
             font-family: 'Outfit', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin: 0 0 8px 0;
+            font-size: 1.55rem;
+            font-weight: 800;
             letter-spacing: -0.02em;
+            white-space: nowrap;
         }
-        .dot { color: var(--accent); }
-        p { color: var(--muted); line-height: 1.55; margin: 0 0 24px 0; }
-        .links { display: flex; flex-direction: column; gap: 10px; }
-        .link-btn {
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-size: 0.94rem;
+            color: var(--muted);
+        }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .lang-switch {
+            display: inline-flex;
+            background: var(--surface-high);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 5px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.18s, color 0.18s;
+        }
+        .lang-btn.active { background: var(--accent); color: var(--accent-on); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 999px;
+            padding: 12px 22px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+            white-space: nowrap;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary { background: var(--accent); color: var(--accent-on); }
+        .btn-secondary { background: var(--surface-high); color: var(--ink); border-color: var(--border); }
+        .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.2); }
+        .btn-sm { padding: 8px 16px; font-size: 0.86rem; }
+
+        /* Hero */
+        .hero {
+            padding: 72px 0 64px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            line-height: 1.06;
+            letter-spacing: -0.03em;
+            margin: 0 0 18px 0;
+        }
+        .hero-sub {
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 520px;
+            margin: 0 0 28px 0;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+        .hero-meta {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+        .hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Interactive Index Card */
+        .deck-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .deck {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 255px;
+            perspective: 1100px;
+        }
+        .ghost {
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            background: var(--surface-high);
+            border: 1px solid var(--border);
+            pointer-events: none;
+        }
+        .ghost-2 { transform: translateY(18px) scale(0.90); opacity: 0.38; }
+        .ghost-1 { transform: translateY(9px) scale(0.95); opacity: 0.68; }
+        .card-scene {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-scene.flipped { transform: rotateY(180deg); }
+        .face {
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            padding: 22px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--border);
+        }
+        .face-front { background: var(--surface); }
+        .face-back {
+            background: #172722;
+            border-color: rgba(44, 224, 155, 0.25);
+            transform: rotateY(180deg);
+        }
+        .card-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            text-decoration: none;
-            color: var(--ink);
-            background: var(--surface-high);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 16px 18px;
-            font-weight: 500;
-            transition: border-color 0.2s, transform 0.15s;
+            font-size: 0.78rem;
+            color: var(--muted);
+            letter-spacing: 0.04em;
         }
-        .link-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-        .link-btn span.arrow { color: var(--accent); font-weight: 700; }
-        .foot { margin-top: 22px; font-size: 0.85rem; color: var(--muted); }
-        .foot a { color: var(--accent); text-decoration: none; }
+        .card-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .card-word {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: -0.02em;
+        }
+        .card-example {
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-style: italic;
+            text-align: center;
+            margin-top: 6px;
+        }
+        .article-pill {
+            display: inline-block;
+            align-self: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+        .pill-der { background: rgba(96, 165, 250, 0.16); color: var(--der); }
+        .pill-die { background: rgba(244, 114, 182, 0.16); color: var(--die); }
+        .pill-das { background: rgba(52, 211, 153, 0.16); color: var(--das); }
+        .card-hint {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--muted);
+            opacity: 0.8;
+        }
+        .deck-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        /* Sections */
+        section.block { padding: 56px 0; }
+        .sec-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+            letter-spacing: -0.02em;
+            margin: 0 0 8px 0;
+        }
+        .sec-sub { color: var(--muted); margin: 0 0 28px 0; max-width: 620px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .feat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 20px;
+        }
+        .feat-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .feat h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.08rem;
+            margin: 0;
+        }
+        .feat p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+        .pro-chip {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--gold-dim);
+            color: var(--gold);
+            border: 1px solid var(--gold-border);
+            white-space: nowrap;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .price-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 26px;
+        }
+        .price-card.pro {
+            background: linear-gradient(180deg, rgba(245, 183, 49, 0.08), var(--surface) 55%);
+            border-color: var(--gold-border);
+        }
+        .price-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin: 6px 0 4px;
+        }
+        .price-card.pro .price-num { color: var(--gold); }
+        .price-list {
+            list-style: none;
+            padding: 0;
+            margin: 18px 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            color: #d6daea;
+            font-size: 0.93rem;
+        }
+        .price-list li::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: 700;
+            margin-right: 9px;
+        }
+        .price-card.pro .price-list li::before { color: var(--gold); }
+
+        /* Download Banner */
+        .dl-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 34px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .dl-card h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            margin: 0 0 6px;
+        }
+        .dl-card p { color: var(--muted); margin: 0; max-width: 520px; }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 0 44px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .foot-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+        .foot-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .foot-links a:hover { color: var(--accent); }
+
+        @media (max-width: 860px) {
+            .hero { grid-template-columns: 1fr; padding-top: 44px; }
+            .grid { grid-template-columns: 1fr 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 560px) {
+            .grid { grid-template-columns: 1fr; }
+            .dl-card { padding: 24px; }
+        }
     </style>
 </head>
 <body>
-    <main class="card">
-        <h1 class="brand">voCab<span class="dot">.</span></h1>
-        <p>Offline-first Vokabeltrainer für Android · Rechtliche Informationen &amp; Datenschutz / Legal Notice &amp; Privacy.</p>
-        <div class="links">
-            <a class="link-btn" href="impressum.html">
-                <span>Impressum / Legal Notice</span>
-                <span class="arrow">→</span>
-            </a>
-            <a class="link-btn" href="privacy.html">
-                <span>Datenschutzerklärung / Privacy Policy</span>
-                <span class="arrow">→</span>
-            </a>
+    <header>
+        <div class="wrap nav">
+            <a href="#" class="brand">voCab<span class="dot">.</span></a>
+            <nav class="nav-links">
+                <a href="#features" data-de="Features" data-en="Features">Features</a>
+                <a href="#pro" data-de="Free &amp; Pro" data-en="Free &amp; Pro">Free &amp; Pro</a>
+                <a href="#download" data-de="Download" data-en="Download">Download</a>
+            </nav>
+            <div class="nav-right">
+                <div class="lang-switch" role="tablist" aria-label="Language">
+                    <button class="lang-btn active" onclick="setLang('de')">DE</button>
+                    <button class="lang-btn" onclick="setLang('en')">EN</button>
+                </div>
+                <a href="#download" class="btn btn-primary btn-sm" data-de="Download" data-en="Download">Download</a>
+            </div>
         </div>
-        <div class="foot">
-            Kontakt: <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a>
-        </div>
+    </header>
+
+    <main class="wrap">
+        <!-- Hero -->
+        <section class="hero">
+            <div>
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    <span data-de="Android · Beta v2.2.0 · Offline-first" data-en="Android · Beta v2.2.0 · Offline-first">Android · Beta v2.2.0 · Offline-first</span>
+                </div>
+                <h1 data-de="Ruhig Vokabeln lernen<span class='dot'>.</span> Ohne Lärm<span class='dot'>.</span>" data-en="Learn vocabulary calmly<span class='dot'>.</span> Zero noise<span class='dot'>.</span>">
+                    Ruhig Vokabeln lernen<span class="dot">.</span> Ohne Lärm<span class="dot">.</span>
+                </h1>
+                <p class="hero-sub" data-de="voCab. verbindet SM-2 Spaced Repetition, Foto-Scan, QR-Sharing und 34+ Weltsprachen in einem klaren Editorial-Ink-Design – komplett ohne Werbung oder Tracking." data-en="voCab. combines SM-2 spaced repetition, photo scan, QR sharing, and 34+ world languages in a calm Editorial Ink interface — with zero ads and zero tracking.">
+                    voCab. verbindet SM-2 Spaced Repetition, Foto-Scan, QR-Sharing und 34+ Weltsprachen in einem klaren Editorial-Ink-Design – komplett ohne Werbung oder Tracking.
+                </p>
+                <div class="cta-row">
+                    <a class="btn btn-primary" href="https://drive.google.com/file/d/1ItpYXC206Gd3g7eOAsYzbdc6ieshFLJN/view?usp=drivesdk" target="_blank" rel="noopener" data-de="Beta-APK laden (v2.2.0)" data-en="Get Beta APK (v2.2.0)">
+                        Beta-APK laden (v2.2.0)
+                    </a>
+                    <a class="btn btn-secondary" href="#features" data-de="Alle Features ansehen" data-en="Explore features">
+                        Alle Features ansehen
+                    </a>
+                </div>
+                <div class="hero-meta">
+                    <span data-de="● Kein Account nötig" data-en="● No account required">● Kein Account nötig</span>
+                    <span data-de="● 100 % lokal gespeichert" data-en="● 100% local storage">● 100 % lokal gespeichert</span>
+                    <span data-de="● Bald bei Google Play" data-en="● Coming to Google Play">● Bald bei Google Play</span>
+                </div>
+            </div>
+
+            <!-- Interactive Flashcard Demo -->
+            <div class="deck-wrap">
+                <div class="deck">
+                    <div class="ghost ghost-2"></div>
+                    <div class="ghost ghost-1"></div>
+                    <div class="card-scene" id="demoCard" onclick="flipCard()">
+                        <div class="face face-front">
+                            <div class="card-top">
+                                <span class="card-tag"><span class="eyebrow-dot" id="cardDot"></span> <span id="cardNum">#01/04 · DEMO</span></span>
+                                <span id="cardLang">EN → DE</span>
+                            </div>
+                            <div class="card-word" id="cardFront">serendipity</div>
+                            <div class="card-hint" data-de="Tippen zum Aufdecken" data-en="Tap to flip">Tippen zum Aufdecken</div>
+                        </div>
+                        <div class="face face-back">
+                            <div class="card-top">
+                                <span class="card-tag"><span class="eyebrow-dot" id="cardDotBack"></span> <span id="cardLabelBack">DE</span></span>
+                                <span>SM-2</span>
+                            </div>
+                            <div style="display:flex;flex-direction:column;align-items:center;">
+                                <span class="article-pill pill-die" id="cardArticle">die</span>
+                                <div class="card-word" id="cardBack">glückliche Fügung</div>
+                                <div class="card-example" id="cardExample">“Finding that café was pure serendipity.”</div>
+                            </div>
+                            <div class="card-hint" data-de="Nochmal tippen zum Zurückdrehen" data-en="Tap again to flip back">Nochmal tippen zum Zurückdrehen</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="deck-controls">
+                    <button class="btn btn-secondary btn-sm" onclick="nextCard()" data-de="Nächste Karte →" data-en="Next card →">Nächste Karte →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="block" id="features">
+            <h2 class="sec-title" data-de="Alles, was beim Lernen zählt<span class='dot'>.</span>" data-en="Everything that matters<span class='dot'>.</span>">Alles, was beim Lernen zählt<span class="dot">.</span></h2>
+            <p class="sec-sub" data-de="Kein überladenes Gamification-Chaos – nur schnelle, durchdachte Werkzeuge für Schule, Studium und Alltag." data-en="No noisy gamification clutter — just fast, thoughtful tools for school, university, and everyday study.">
+                Kein überladenes Gamification-Chaos – nur schnelle, durchdachte Werkzeuge für Schule, Studium und Alltag.
+            </p>
+            <div class="grid">
+                <div class="feat">
+                    <div class="feat-head">
+                        <h3 data-de="SM-2 &amp; Artikel-Farbcodes" data-en="SM-2 &amp; Article Colors">SM-2 &amp; Artikel-Farbcodes</h3>
+                    </div>
+                    <p data-de="Wiederholt Wörter genau zum richtigen Zeitpunkt. Klare Farbcodes für der / die / das." data-en="Schedules every word right before you forget it, with clear color codes for der / die / das.">Wiederholt Wörter genau zum richtigen Zeitpunkt. Klare Farbcodes für der / die / das.</p>
+                </div>
+                <div class="feat">
+                    <div class="feat-head">
+                        <h3 data-de="6 Testmodi" data-en="6 Study Modes">6 Testmodi</h3>
+                    </div>
+                    <p data-de="Karten, Auswahl, Schreiben &amp; Lückentext – plus Audio-Hörmodus &amp; Sätze schreiben." data-en="Flashcards, multiple choice, typing &amp; cloze — plus audio listening &amp; sentence writing.">Karten, Auswahl, Schreiben &amp; Lückentext – plus Audio-Hörmodus &amp; Sätze schreiben.</p>
+                </div>
+                <div class="feat">
+                    <div class="feat-head">
+                        <h3 data-de="34+ Weltsprachen" data-en="34+ World Languages">34+ Weltsprachen</h3>
+                    </div>
+                    <p data-de="Von Englisch, Französisch &amp; Latein bis Japanisch, Arabisch &amp; eigenen ISO-Sprachcodes." data-en="From English, French &amp; Latin to Japanese, Arabic &amp; custom ISO language codes.">Von Englisch, Französisch &amp; Latein bis Japanisch, Arabisch &amp; eigenen ISO-Sprachcodes.</p>
+                </div>
+                <div class="feat">
+                    <div class="feat-head">
+                        <h3 data-de="Foto-Scan (Offline &amp; KI)" data-en="Photo Scan (Offline &amp; AI)">Foto-Scan (Offline &amp; KI)</h3>
+                    </div>
+                    <p data-de="Buchseiten lokal per ML Kit scannen – oder optional mit eigenem Gemini API-Key (BYOK)." data-en="Scan textbook pages locally with ML Kit — or optionally with your own Gemini API key (BYOK).">Buchseiten lokal per ML Kit scannen – oder optional mit eigenem Gemini API-Key (BYOK).</p>
+                </div>
+                <div class="feat">
+                    <div class="feat-head">
+                        <h3 data-de="QR-Teilen &amp; Export" data-en="QR Sharing &amp; Export">QR-Teilen &amp; Export</h3>
+                    </div>
+                    <p data-de="Ganze Packs offline per QR-Code teilen oder als JSON &amp; Anki/Quizlet-TSV sichern." data-en="Share whole packs offline via QR code or export as JSON &amp; Anki/Quizlet TSV.">Ganze Packs offline per QR-Code teilen oder als JSON &amp; Anki/Quizlet-TSV sichern.</p>
+                </div>
+                <div class="feat">
+                    <div class="feat-head">
+                        <h3 data-de="Prüfungs-Simulator &amp; PDF" data-en="Exam Simulator &amp; PDF">Prüfungs-Simulator &amp; PDF</h3>
+                        <span class="pro-chip">PRO</span>
+                    </div>
+                    <p data-de="Probe-Schularbeit mit Note (1–5), druckbarem A4-Arbeitsblatt, Lösungsblatt &amp; Fehler-Analyse." data-en="Mock exams with grading, printable A4 worksheets, answer keys &amp; error analytics.">Probe-Schularbeit mit Note (1–5), druckbarem A4-Arbeitsblatt, Lösungsblatt &amp; Fehler-Analyse.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Free vs Pro -->
+        <section class="block" id="pro">
+            <h2 class="sec-title" data-de="Fair &amp; transparent<span class='dot'>.</span>" data-en="Fair &amp; transparent<span class='dot'>.</span>">Fair &amp; transparent<span class="dot">.</span></h2>
+            <p class="sec-sub" data-de="Alle Grundfunktionen bleiben dauerhaft kostenlos – ohne Werbung, ohne Datenverkauf." data-en="All core learning tools stay free forever — no ads, no data harvesting.">
+                Alle Grundfunktionen bleiben dauerhaft kostenlos – ohne Werbung, ohne Datenverkauf.
+            </p>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div style="font-family:'Outfit',sans-serif;font-weight:700;color:var(--muted);">FREE</div>
+                    <div class="price-num">0 €</div>
+                    <p style="color:var(--muted);margin:0;font-size:0.92rem;" data-de="Für immer kostenlos" data-en="Free forever">Für immer kostenlos</p>
+                    <ul class="price-list">
+                        <li data-de="Unbegrenzte Vokabeln &amp; SM-2" data-en="Unlimited vocabulary &amp; SM-2">Unbegrenzte Vokabeln &amp; SM-2</li>
+                        <li data-de="Karten, Auswahl, Schreiben &amp; Lückentext (5/Tag)" data-en="Cards, MC, typing &amp; cloze (5/day)">Karten, Auswahl, Schreiben &amp; Lückentext (5/Tag)</li>
+                        <li data-de="3× Offline-Foto-Scan pro Tag + QR-Sharing" data-en="3× offline photo scans/day + QR sharing">3× Offline-Foto-Scan pro Tag + QR-Sharing</li>
+                        <li data-de="Bis zu 3 eigene Packs + Backup &amp; TSV-Export" data-en="Up to 3 custom packs + backup &amp; TSV export">Bis zu 3 eigene Packs + Backup &amp; TSV-Export</li>
+                        <li data-de="Prüfungs-Countdown &amp; 14-Tage-Heatmap" data-en="Exam countdown &amp; 14-day heatmap">Prüfungs-Countdown &amp; 14-Tage-Heatmap</li>
+                    </ul>
+                </div>
+                <div class="price-card pro">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-family:'Outfit',sans-serif;font-weight:700;color:var(--gold);">voCab. PRO</span>
+                        <span class="pro-chip" data-de="OHNE WERBUNG" data-en="NO ADS">OHNE WERBUNG</span>
+                    </div>
+                    <div class="price-num">1,99 € <span style="font-size:1rem;font-weight:500;color:var(--muted);" data-de="/ Monat · oder 14,99 € Lifetime" data-en="/ mo · or €14.99 Lifetime">/ Monat · oder 14,99 € Lifetime</span></div>
+                    <p style="color:var(--muted);margin:0;font-size:0.92rem;" data-de="Einmal zahlen oder monatlich flexibel" data-en="Pay once or stay flexible monthly">Einmal zahlen oder monatlich flexibel</p>
+                    <ul class="price-list">
+                        <li data-de="Audio-Hörmodus &amp; Sätze-Testmodus" data-en="Audio listening &amp; sentence writing modes">Audio-Hörmodus &amp; Sätze-Testmodus</li>
+                        <li data-de="Unbegrenzte Foto-Scans, KI-Scans &amp; eigene Packs" data-en="Unlimited photo scans, AI scans &amp; custom packs">Unbegrenzte Foto-Scans, KI-Scans &amp; eigene Packs</li>
+                        <li data-de="Prüfungs-Simulator &amp; druckbare A4-PDFs" data-en="Exam simulator &amp; printable A4 PDFs">Prüfungs-Simulator &amp; druckbare A4-PDFs</li>
+                        <li data-de="Fehler-Analyse &amp; 14-Wochen-Heatmap" data-en="Error analytics &amp; 14-week heatmap">Fehler-Analyse &amp; 14-Wochen-Heatmap</li>
+                        <li data-de="OLED, Sepia, Tafel, Kontrast, 6 App-Icons &amp; Flip-Widget" data-en="OLED, Sepia, Chalkboard, Contrast, 6 icons &amp; Flip widget">OLED, Sepia, Tafel, Kontrast, 6 App-Icons &amp; Flip-Widget</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download -->
+        <section class="block" id="download">
+            <div class="dl-card">
+                <div>
+                    <h2 data-de="voCab. ausprobieren<span class='dot'>.</span>" data-en="Try voCab<span class='dot'>.</span>">voCab. ausprobieren<span class="dot">.</span></h2>
+                    <p data-de="Aktuelle Android-Beta (v2.2.0, Android 10+) direkt testen. Google-Play-Store-Veröffentlichung folgt bald." data-en="Test the latest Android beta (v2.2.0, Android 10+) directly. Google Play Store release coming soon.">
+                        Aktuelle Android-Beta (v2.2.0, Android 10+) direkt testen. Google-Play-Store-Veröffentlichung folgt bald.
+                    </p>
+                </div>
+                <div class="cta-row">
+                    <a class="btn btn-primary" href="https://drive.google.com/file/d/1ItpYXC206Gd3g7eOAsYzbdc6ieshFLJN/view?usp=drivesdk" target="_blank" rel="noopener" data-de="APK herunterladen (v2.2.0)" data-en="Download APK (v2.2.0)">
+                        APK herunterladen (v2.2.0)
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer>
+        <div class="wrap foot-row">
+            <div>© 2026 <strong style="color:var(--ink);font-family:'Outfit',sans-serif;">voCab<span class="dot">.</span></strong> · <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a></div>
+            <div class="foot-links">
+                <a href="impressum.html" data-de="Impressum" data-en="Legal Notice">Impressum</a>
+                <a href="privacy.html" data-de="Datenschutz" data-en="Privacy Policy">Datenschutz</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const cards = [
+            { num: '#01/04 · DEMO', front: 'serendipity', back: 'glückliche Fügung', article: 'die', pill: 'pill-die', color: '#f472b6', ex: '“Finding that café was pure serendipity.”' },
+            { num: '#02/04 · DEMO', front: 'wanderlust', back: 'Fernweh', article: 'das', pill: 'pill-das', color: '#34d399', ex: '“Her wanderlust took her across Japan.”' },
+            { num: '#03/04 · DEMO', front: 'weltschmerz', back: 'Weltschmerz', article: 'der', pill: 'pill-der', color: '#60a5fa', ex: '“A quiet evening filled with weltschmerz.”' },
+            { num: '#04/04 · DEMO', front: 'to improve', back: 'verbessern', article: null, pill: '', color: '#2ce09b', ex: '“Practice daily to improve steadily.”' }
+        ];
+        let idx = 0;
+
+        function renderCard() {
+            const c = cards[idx];
+            document.getElementById('cardNum').textContent = c.num;
+            document.getElementById('cardFront').textContent = c.front;
+            document.getElementById('cardBack').textContent = c.back;
+            document.getElementById('cardExample').textContent = c.ex;
+            document.getElementById('cardDot').style.background = c.color;
+            document.getElementById('cardDotBack').style.background = c.color;
+            const art = document.getElementById('cardArticle');
+            if (c.article) {
+                art.textContent = c.article;
+                art.className = 'article-pill ' + c.pill;
+                art.style.display = 'inline-block';
+            } else {
+                art.style.display = 'none';
+            }
+        }
+
+        function flipCard() {
+            document.getElementById('demoCard').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            const el = document.getElementById('demoCard');
+            el.classList.remove('flipped');
+            idx = (idx + 1) % cards.length;
+            setTimeout(renderCard, 120);
+        }
+
+        function setLang(lang) {
+            const isDe = lang === 'de';
+            document.documentElement.lang = isDe ? 'de' : 'en';
+            const btns = document.querySelectorAll('.lang-btn');
+            btns[0].classList.toggle('active', isDe);
+            btns[1].classList.toggle('active', !isDe);
+            document.querySelectorAll('[data-de]').forEach(el => {
+                el.innerHTML = isDe ? el.getAttribute('data-de') : el.getAttribute('data-en');
+            });
+        }
+    </script>
 </body>
 </html>
