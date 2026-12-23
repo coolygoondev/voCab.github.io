@@ -57,6 +57,9 @@
             color: var(--ink);
         }
         .dot { color: var(--accent); }
+        .logo { font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: -0.025em; white-space: nowrap; color: var(--ink); }
+        .logo-pro .pro-tag { color: #f5b731; font-weight: 700; margin-left: 3px; }
+        .logo-pro .dot { color: #f5b731; }
         .lang-switch {
             display: inline-flex;
             background: var(--surface-high);
@@ -118,7 +121,7 @@
         <section id="lang-de">
             <span class="badge">Stand: Dezember 2026 · Offline-first</span>
             <h1>Datenschutzerklärung<span class="dot">.</span></h1>
-            <p>Der Schutz deiner Daten ist uns wichtig. <strong>voCab.</strong> funktioniert vollständig ohne eigenes Benutzerkonto, ohne Werbung und ohne Tracking- oder Analyse-Server.</p>
+            <p>Der Schutz deiner Daten ist uns wichtig. <span class="logo">voCab<span class="dot">.</span></span> funktioniert vollständig ohne eigenes Benutzerkonto, ohne Werbung und ohne Tracking- oder Analyse-Server.</p>
 
             <h2>1. Lokale Datenspeicherung</h2>
             <p>Alle Vokabeln, Lernfortschritte (SM-2), eigene Packs, Einstellungen und Streaks werden ausschließlich lokal auf deinem Gerät (Room-Datenbank &amp; DataStore) gespeichert. Es findet keine Übertragung an eigene Server statt. Die App-Einstellungen (inkl. eines optionalen API-Keys) sind vom automatischen Google-Backup ausgeschlossen.</p>
@@ -132,8 +135,8 @@
             <h2>3. Optionaler Gemini KI-Scan (BYOK – eigener API-Key)</h2>
             <p>Wenn du in den Einstellungen oder im Foto-Scan freiwillig deinen <strong>eigenen Google Gemini API-Key</strong> hinterlegst und die KI-Scan-Option bzw. den Beispielsatz-Generator aktiv nutzt, wird das jeweilige Foto bzw. Wort direkt von deinem Gerät an die Google Gemini API (Google LLC) übertragen. Es gelten die Datenschutzbestimmungen von Google. Der Key verbleibt ausschließlich lokal auf deinem Gerät und wird beim JSON-Export nicht mitexportiert.</p>
 
-            <h2>4. In-App-Käufe (voCab. Pro)</h2>
-            <p>Käufe und Abonnements für <em>voCab. Pro</em> werden ausschließlich über <strong>Google Play Billing</strong> (Google Ireland Limited) abgewickelt. Wir erhalten keinen Zugriff auf Zahlungs- oder Kontodaten.</p>
+            <h2>4. In-App-Käufe (<span class="logo logo-pro">voCab<span class="dot">.</span><span class="pro-tag">PRO</span></span>)</h2>
+            <p>Käufe und Abonnements für <span class="logo logo-pro">voCab<span class="dot">.</span><span class="pro-tag">PRO</span></span> werden ausschließlich über <strong>Google Play Billing</strong> (Google Ireland Limited) abgewickelt. Wir erhalten keinen Zugriff auf Zahlungs- oder Kontodaten.</p>
 
             <h2>5. Benachrichtigungen &amp; Berechtigungen</h2>
             <p>Tägliche Lern-Erinnerungen werden rein lokal am Gerät geplant (inkl. <code>RECEIVE_BOOT_COMPLETED</code> nach Neustart). Es werden keine Push-Tracking-IDs erstellt.</p>
@@ -146,7 +149,7 @@
         <section id="lang-en" class="hidden">
             <span class="badge">Updated: December 2026 · Offline-first</span>
             <h1>Privacy Policy<span class="dot">.</span></h1>
-            <p>Your privacy matters. <strong>voCab.</strong> works without any user account, without ads, and without tracking or analytics servers.</p>
+            <p>Your privacy matters. <span class="logo">voCab<span class="dot">.</span></span> works without any user account, without ads, and without tracking or analytics servers.</p>
 
             <h2>1. Local Data Storage</h2>
             <p>All vocabulary entries, SM-2 learning progress, custom packs, settings, and streaks are stored locally on your device (Room database &amp; DataStore). Nothing is sent to our servers. App preferences (including an optional API key) are excluded from Google Auto-Backup.</p>
@@ -160,8 +163,8 @@
             <h2>3. Optional Gemini AI Scan (BYOK)</h2>
             <p>If you voluntarily enter your <strong>own Google Gemini API key</strong> and actively trigger a Gemini AI scan or example sentence generator, the selected image or word is sent directly from your device to Google's Gemini API under Google's privacy policy. Your API key is stored locally only and excluded from JSON backups.</p>
 
-            <h2>4. In-App Purchases (voCab. Pro)</h2>
-            <p>Purchases and subscriptions for <em>voCab. Pro</em> are processed solely by <strong>Google Play Billing</strong>. We never see or store your payment details.</p>
+            <h2>4. In-App Purchases (<span class="logo logo-pro">voCab<span class="dot">.</span><span class="pro-tag">PRO</span></span>)</h2>
+            <p>Purchases and subscriptions for <span class="logo logo-pro">voCab<span class="dot">.</span><span class="pro-tag">PRO</span></span> are processed solely by <strong>Google Play Billing</strong>. We never see or store your payment details.</p>
 
             <h2>5. Notifications &amp; Permissions</h2>
             <p>Daily study reminders are scheduled locally on your device only (including rescheduling after reboot). No push tracking tokens are generated.</p>

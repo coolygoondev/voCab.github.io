@@ -9,6 +9,7 @@
     <meta property="og:description" content="SM-2, 6 Testmodi, Foto-Scan, QR-Sharing, 34+ Weltsprachen & Prüfungsmodus. Keine Werbung, kein Tracking.">
     <meta property="og:url" content="https://vo-cab.xyz/">
     <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0f1117">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -24,14 +25,17 @@
             --accent-on: #042b1c;
             --gold: #f5b731;
             --gold-dim: rgba(245, 183, 49, 0.14);
-            --gold-border: rgba(245, 183, 49, 0.35);
+            --gold-border: rgba(245, 183, 49, 0.36);
+            --green: #22c55e;
+            --red: #ef4444;
             --der: #60a5fa;
             --die: #f472b6;
             --das: #34d399;
             --border: rgba(255, 255, 255, 0.08);
+            --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html { scroll-behavior: smooth; }
         body {
             margin: 0;
@@ -41,20 +45,57 @@
             background-size: 22px 22px;
             color: var(--ink);
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; }
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
         .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-        .dot { color: var(--accent); }
-        .hidden { display: none !important; }
+
+        /* Real voCab. Brand Logo everywhere */
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            white-space: nowrap;
+            display: inline;
+            color: var(--ink);
+        }
+        .logo .dot {
+            color: var(--accent);
+            font-weight: 800;
+        }
+        .logo-pro .dot {
+            color: var(--gold);
+        }
+        .logo-pro .pro-tag {
+            color: var(--gold);
+            font-weight: 700;
+            margin-left: 3px;
+        }
+
+        /* Ambient Edge Glow driven by card swipe (matches Android TestScreen!) */
+        .edge-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0;
+            transition: opacity 0.14s ease;
+        }
 
         /* Header */
         header {
             position: sticky;
             top: 0;
             z-index: 50;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             background: rgba(15, 17, 23, 0.78);
             border-bottom: 1px solid var(--border);
         }
@@ -63,23 +104,29 @@
             align-items: center;
             justify-content: space-between;
             height: 68px;
-            gap: 16px;
+            gap: 14px;
         }
         .brand {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.55rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            white-space: nowrap;
+            font-size: 1.58rem;
+            padding: 6px 4px;
+            border-radius: 12px;
         }
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 6px;
             font-size: 0.94rem;
             color: var(--muted);
         }
-        .nav-links a:hover { color: var(--ink); }
+        .nav-links a {
+            padding: 10px 14px;
+            border-radius: 999px;
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.15s, background 0.15s;
+        }
+        .nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
         .nav-right {
             display: flex;
             align-items: center;
@@ -91,15 +138,17 @@
             border-radius: 999px;
             padding: 3px;
             gap: 2px;
+            border: 1px solid var(--border);
         }
         .lang-btn {
             border: none;
             background: transparent;
             color: var(--muted);
             font-family: 'Outfit', sans-serif;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.8rem;
-            padding: 5px 11px;
+            padding: 7px 12px;
+            min-height: 34px;
             border-radius: 999px;
             cursor: pointer;
             transition: background 0.18s, color 0.18s;
@@ -116,22 +165,25 @@
             font-size: 0.95rem;
             border-radius: 999px;
             padding: 12px 22px;
+            min-height: 46px;
             border: 1px solid transparent;
             cursor: pointer;
-            transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+            transition: transform 0.16s var(--ease-spring), opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
             white-space: nowrap;
+            user-select: none;
         }
         .btn:hover { transform: translateY(-1px); }
+        .btn:active { transform: scale(0.96); }
         .btn-primary { background: var(--accent); color: var(--accent-on); }
         .btn-secondary { background: var(--surface-high); color: var(--ink); border-color: var(--border); }
-        .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.2); }
-        .btn-sm { padding: 8px 16px; font-size: 0.86rem; }
+        .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.22); }
+        .btn-sm { padding: 8px 16px; min-height: 40px; font-size: 0.88rem; }
 
         /* Hero */
         .hero {
-            padding: 72px 0 64px;
+            padding: 64px 0 60px;
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
+            grid-template-columns: 1.12fr 0.88fr;
             gap: 44px;
             align-items: center;
         }
@@ -143,7 +195,7 @@
             color: var(--accent);
             font-size: 0.82rem;
             font-weight: 600;
-            padding: 6px 12px;
+            padding: 6px 13px;
             border-radius: 999px;
             margin-bottom: 18px;
         }
@@ -152,17 +204,18 @@
             height: 7px;
             border-radius: 50%;
             background: var(--accent);
+            flex-shrink: 0;
         }
         h1 {
             font-family: 'Outfit', sans-serif;
-            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-size: clamp(2.4rem, 5vw, 3.75rem);
             line-height: 1.06;
             letter-spacing: -0.03em;
             margin: 0 0 18px 0;
         }
         .hero-sub {
             color: var(--muted);
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             max-width: 520px;
             margin: 0 0 28px 0;
         }
@@ -173,82 +226,138 @@
             align-items: center;
         }
         .hero-meta {
-            margin-top: 18px;
+            margin-top: 20px;
             display: flex;
             flex-wrap: wrap;
             gap: 16px;
             color: var(--muted);
             font-size: 0.88rem;
         }
-        .hero-meta span {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
 
-        /* Interactive Index Card */
-        .deck-wrap {
+        /* App-faithful Swipeable Flashcard Deck */
+        .deck-shell {
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            align-items: center;
             gap: 14px;
         }
-        .deck {
+        .deck-progress-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.84rem;
+            padding: 0 4px;
+        }
+        .deck-counter {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .deck-counter .now { color: var(--accent); }
+        .deck-counter .tot { color: var(--muted); }
+        .deck-swipe-hint { color: var(--muted); font-size: 0.8rem; }
+
+        .deck-bar {
+            position: relative;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--surface-high);
+            overflow: hidden;
+        }
+        .deck-bar-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            background: var(--accent);
+            border-radius: 999px;
+            transition: width 0.35s var(--ease-spring), background 0.2s ease;
+        }
+
+        .deck-stage {
             position: relative;
             width: 100%;
-            max-width: 340px;
-            height: 255px;
-            perspective: 1100px;
+            height: 274px;
+            user-select: none;
         }
         .ghost {
             position: absolute;
-            inset: 0;
-            border-radius: 28px;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 254px;
+            border-radius: 30px;
             background: var(--surface-high);
             border: 1px solid var(--border);
             pointer-events: none;
+            will-change: transform, opacity;
+            transform-origin: center top;
         }
-        .ghost-2 { transform: translateY(18px) scale(0.90); opacity: 0.38; }
-        .ghost-1 { transform: translateY(9px) scale(0.95); opacity: 0.68; }
-        .card-scene {
+        .ghost-2 { transform: translateY(20px) scale(0.89); opacity: 0.34; }
+        .ghost-1 { transform: translateY(10px) scale(0.945); opacity: 0.65; }
+
+        .swipe-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 254px;
+            border-radius: 30px;
+            touch-action: pan-y;
+            cursor: grab;
+            will-change: transform, opacity;
+            perspective: 1200px;
+            transform-origin: center center;
+        }
+        .swipe-card.dragging { cursor: grabbing; }
+
+        .card-flipper {
             position: relative;
             width: 100%;
             height: 100%;
-            cursor: pointer;
+            border-radius: 30px;
             transform-style: preserve-3d;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.48s var(--ease-spring);
         }
-        .card-scene.flipped { transform: rotateY(180deg); }
+        .card-flipper.flipped { transform: rotateY(180deg); }
+
         .face {
             position: absolute;
             inset: 0;
-            border-radius: 28px;
+            border-radius: 30px;
             padding: 22px;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             border: 1px solid var(--border);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
         }
         .face-front { background: var(--surface); }
         .face-back {
-            background: #172722;
-            border-color: rgba(44, 224, 155, 0.25);
+            background: #14261f;
+            border-color: rgba(44, 224, 155, 0.28);
             transform: rotateY(180deg);
         }
         .card-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--muted);
             letter-spacing: 0.04em;
         }
         .card-tag {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
         }
         .card-word {
             font-family: 'Outfit', sans-serif;
@@ -256,40 +365,96 @@
             font-weight: 700;
             text-align: center;
             letter-spacing: -0.02em;
+            line-height: 1.15;
         }
         .card-example {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--muted);
             font-style: italic;
             text-align: center;
-            margin-top: 6px;
+            margin-top: 8px;
         }
         .article-pill {
             display: inline-block;
             align-self: center;
-            font-size: 0.78rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.76rem;
             font-weight: 700;
-            padding: 3px 10px;
+            padding: 3px 11px;
             border-radius: 999px;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
         .pill-der { background: rgba(96, 165, 250, 0.16); color: var(--der); }
         .pill-die { background: rgba(244, 114, 182, 0.16); color: var(--die); }
         .pill-das { background: rgba(52, 211, 153, 0.16); color: var(--das); }
         .card-hint {
             text-align: center;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             color: var(--muted);
-            opacity: 0.8;
+            opacity: 0.78;
         }
-        .deck-controls {
+
+        /* Unrotated Swipe Stamp Badge */
+        .swipe-stamp {
+            position: absolute;
+            top: 18px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 5;
+        }
+        .swipe-stamp.ok {
+            left: 16px;
+            background: rgba(34, 197, 94, 0.22);
+            color: #4ade80;
+            border: 1.5px solid #22c55e;
+        }
+        .swipe-stamp.no {
+            right: 16px;
+            background: rgba(239, 68, 68, 0.22);
+            color: #f87171;
+            border: 1.5px solid #ef4444;
+        }
+
+        /* Morphing action bar below deck */
+        .deck-actions {
             display: flex;
-            gap: 8px;
-            margin-top: 10px;
+            gap: 10px;
+            min-height: 50px;
+        }
+        .deck-btn {
+            flex: 1;
+            min-height: 50px;
+            border-radius: 22px;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            transition: transform 0.15s var(--ease-spring), opacity 0.15s ease;
+        }
+        .deck-btn:active { transform: scale(0.95); }
+        .deck-btn-reveal {
+            background: var(--accent);
+            color: var(--accent-on);
+        }
+        .deck-btn-no {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+        .deck-btn-ok {
+            background: var(--green);
+            color: #ffffff;
         }
 
         /* Sections */
-        section.block { padding: 56px 0; }
+        section.block { padding: 54px 0; }
         .sec-title {
             font-family: 'Outfit', sans-serif;
             font-size: clamp(1.7rem, 3.2vw, 2.3rem);
@@ -308,6 +473,7 @@
             border: 1px solid var(--border);
             border-radius: 22px;
             padding: 20px;
+            overflow: hidden;
         }
         .feat-head {
             display: flex;
@@ -326,7 +492,7 @@
             font-family: 'Outfit', sans-serif;
             font-size: 0.7rem;
             font-weight: 700;
-            padding: 2px 8px;
+            padding: 3px 9px;
             border-radius: 999px;
             background: var(--gold-dim);
             color: var(--gold);
@@ -345,6 +511,7 @@
             border: 1px solid var(--border);
             border-radius: 26px;
             padding: 26px;
+            overflow: hidden;
         }
         .price-card.pro {
             background: linear-gradient(180deg, rgba(245, 183, 49, 0.08), var(--surface) 55%);
@@ -386,13 +553,14 @@
             justify-content: space-between;
             align-items: center;
             gap: 20px;
+            overflow: hidden;
         }
         .dl-card h2 {
             font-family: 'Outfit', sans-serif;
             font-size: 1.75rem;
             margin: 0 0 6px;
         }
-        .dl-card p { color: var(--muted); margin: 0; max-width: 520px; }
+        .dl-card p { color: var(--muted); margin: 0; max-width: 540px; }
 
         /* Footer */
         footer {
@@ -411,12 +579,22 @@
         .foot-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 18px;
+            gap: 8px;
         }
-        .foot-links a:hover { color: var(--accent); }
+        .foot-links a {
+            padding: 8px 12px;
+            border-radius: 999px;
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.15s, background 0.15s;
+        }
+        .foot-links a:hover { color: var(--accent); background: rgba(44, 224, 155, 0.08); }
+
+        .hidden { display: none !important; }
 
         @media (max-width: 860px) {
-            .hero { grid-template-columns: 1fr; padding-top: 44px; }
+            .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 36px; }
             .grid { grid-template-columns: 1fr 1fr; }
             .pricing-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
@@ -424,14 +602,17 @@
         @media (max-width: 560px) {
             .grid { grid-template-columns: 1fr; }
             .dl-card { padding: 24px; }
+            .btn-nav-dl { display: none; }
         }
     </style>
 </head>
 <body>
+    <div class="edge-glow" id="edgeGlow"></div>
+
     <header>
         <div class="wrap nav">
-            <a href="#" class="brand">voCab<span class="dot">.</span></a>
-            <nav class="nav-links">
+            <a href="#" class="brand logo" aria-label="voCab. Startseite">voCab<span class="dot">.</span></a>
+            <nav class="nav-links" aria-label="Navigation">
                 <a href="#features" data-de="Features" data-en="Features">Features</a>
                 <a href="#pro" data-de="Free &amp; Pro" data-en="Free &amp; Pro">Free &amp; Pro</a>
                 <a href="#download" data-de="Download" data-en="Download">Download</a>
@@ -441,7 +622,7 @@
                     <button class="lang-btn active" onclick="setLang('de')">DE</button>
                     <button class="lang-btn" onclick="setLang('en')">EN</button>
                 </div>
-                <a href="#download" class="btn btn-primary btn-sm" data-de="Download" data-en="Download">Download</a>
+                <a href="#download" class="btn btn-primary btn-sm btn-nav-dl" data-de="Download" data-en="Download">Download</a>
             </div>
         </div>
     </header>
@@ -454,11 +635,11 @@
                     <span class="eyebrow-dot"></span>
                     <span data-de="Android · Beta v2.2.0 · Offline-first" data-en="Android · Beta v2.2.0 · Offline-first">Android · Beta v2.2.0 · Offline-first</span>
                 </div>
-                <h1 data-de="Ruhig Vokabeln lernen<span class='dot'>.</span> Ohne Lärm<span class='dot'>.</span>" data-en="Learn vocabulary calmly<span class='dot'>.</span> Zero noise<span class='dot'>.</span>">
-                    Ruhig Vokabeln lernen<span class="dot">.</span> Ohne Lärm<span class="dot">.</span>
+                <h1 data-de="Ruhig Vokabeln lernen<span style='color:var(--accent)'>.</span> Ohne Lärm<span style='color:var(--accent)'>.</span>" data-en="Learn vocabulary calmly<span style='color:var(--accent)'>.</span> Zero noise<span style='color:var(--accent)'>.</span>">
+                    Ruhig Vokabeln lernen<span style="color:var(--accent)">.</span> Ohne Lärm<span style="color:var(--accent)">.</span>
                 </h1>
-                <p class="hero-sub" data-de="voCab. verbindet SM-2 Spaced Repetition, Foto-Scan, QR-Sharing und 34+ Weltsprachen in einem klaren Editorial-Ink-Design – komplett ohne Werbung oder Tracking." data-en="voCab. combines SM-2 spaced repetition, photo scan, QR sharing, and 34+ world languages in a calm Editorial Ink interface — with zero ads and zero tracking.">
-                    voCab. verbindet SM-2 Spaced Repetition, Foto-Scan, QR-Sharing und 34+ Weltsprachen in einem klaren Editorial-Ink-Design – komplett ohne Werbung oder Tracking.
+                <p class="hero-sub" data-de="<span class='logo'>voCab<span class='dot'>.</span></span> verbindet SM-2 Spaced Repetition, Foto-Scan, QR-Sharing und 34+ Weltsprachen in einem klaren Editorial-Ink-Design – komplett ohne Werbung oder Tracking." data-en="<span class='logo'>voCab<span class='dot'>.</span></span> combines SM-2 spaced repetition, photo scan, QR sharing, and 34+ world languages in a calm Editorial Ink interface — with zero ads and zero tracking.">
+                    <span class="logo">voCab<span class="dot">.</span></span> verbindet SM-2 Spaced Repetition, Foto-Scan, QR-Sharing und 34+ Weltsprachen in einem klaren Editorial-Ink-Design – komplett ohne Werbung oder Tracking.
                 </p>
                 <div class="cta-row">
                     <a class="btn btn-primary" href="https://drive.google.com/file/d/1ItpYXC206Gd3g7eOAsYzbdc6ieshFLJN/view?usp=drivesdk" target="_blank" rel="noopener" data-de="Beta-APK laden (v2.2.0)" data-en="Get Beta APK (v2.2.0)">
@@ -475,43 +656,59 @@
                 </div>
             </div>
 
-            <!-- Interactive Flashcard Demo -->
-            <div class="deck-wrap">
-                <div class="deck">
-                    <div class="ghost ghost-2"></div>
-                    <div class="ghost ghost-1"></div>
-                    <div class="card-scene" id="demoCard" onclick="flipCard()">
-                        <div class="face face-front">
-                            <div class="card-top">
-                                <span class="card-tag"><span class="eyebrow-dot" id="cardDot"></span> <span id="cardNum">#01/04 · DEMO</span></span>
-                                <span id="cardLang">EN → DE</span>
+            <!-- App-identical Interactive Swipeable Flashcard Deck -->
+            <div class="deck-shell" aria-label="Interaktive Vokabelkarte">
+                <div class="deck-progress-head">
+                    <div class="deck-counter"><span class="now" id="deckNow">01</span> <span class="tot" id="deckTot">/ 04</span></div>
+                    <div class="deck-swipe-hint" data-de="Rechts = richtig · Links = nochmal" data-en="Right = got it · Left = again">Rechts = richtig · Links = nochmal</div>
+                </div>
+                <div class="deck-bar">
+                    <div class="deck-bar-fill" id="deckBarFill"></div>
+                </div>
+
+                <div class="deck-stage" id="deckStage">
+                    <div class="ghost ghost-2" id="ghost2"></div>
+                    <div class="ghost ghost-1" id="ghost1"></div>
+
+                    <div class="swipe-card" id="swipeCard">
+                        <div class="swipe-stamp ok" id="stampOk" data-de="Gewusst ✓" data-en="Got it ✓">Gewusst ✓</div>
+                        <div class="swipe-stamp no" id="stampNo" data-de="Nochmal ✕" data-en="Again ✕">Nochmal ✕</div>
+                        <div class="card-flipper" id="cardFlipper">
+                            <div class="face face-front">
+                                <div class="card-top">
+                                    <span class="card-tag"><span class="eyebrow-dot" id="cardDot"></span> <span id="cardNum">#01/04 · DEMO</span></span>
+                                    <span>EN</span>
+                                </div>
+                                <div class="card-word" id="cardFront">serendipity</div>
+                                <div class="card-hint" data-de="Tippen zum Aufdecken · Wischen zum Bewerten" data-en="Tap to flip · Swipe to rate">Tippen zum Aufdecken · Wischen zum Bewerten</div>
                             </div>
-                            <div class="card-word" id="cardFront">serendipity</div>
-                            <div class="card-hint" data-de="Tippen zum Aufdecken" data-en="Tap to flip">Tippen zum Aufdecken</div>
-                        </div>
-                        <div class="face face-back">
-                            <div class="card-top">
-                                <span class="card-tag"><span class="eyebrow-dot" id="cardDotBack"></span> <span id="cardLabelBack">DE</span></span>
-                                <span>SM-2</span>
+                            <div class="face face-back">
+                                <div class="card-top">
+                                    <span class="card-tag"><span class="eyebrow-dot" id="cardDotBack"></span> <span>DE</span></span>
+                                    <span>SM-2</span>
+                                </div>
+                                <div style="display:flex;flex-direction:column;align-items:center;">
+                                    <span class="article-pill pill-die" id="cardArticle">die</span>
+                                    <div class="card-word" id="cardBack">glückliche Fügung</div>
+                                    <div class="card-example" id="cardExample">“Finding that café was pure serendipity.”</div>
+                                </div>
+                                <div class="card-hint" data-de="Rechts wischen = Gewusst · Links = Nochmal" data-en="Swipe right = Got it · Left = Again">Rechts wischen = Gewusst · Links = Nochmal</div>
                             </div>
-                            <div style="display:flex;flex-direction:column;align-items:center;">
-                                <span class="article-pill pill-die" id="cardArticle">die</span>
-                                <div class="card-word" id="cardBack">glückliche Fügung</div>
-                                <div class="card-example" id="cardExample">“Finding that café was pure serendipity.”</div>
-                            </div>
-                            <div class="card-hint" data-de="Nochmal tippen zum Zurückdrehen" data-en="Tap again to flip back">Nochmal tippen zum Zurückdrehen</div>
                         </div>
                     </div>
                 </div>
-                <div class="deck-controls">
-                    <button class="btn btn-secondary btn-sm" onclick="nextCard()" data-de="Nächste Karte →" data-en="Next card →">Nächste Karte →</button>
+
+                <div class="deck-actions" id="deckActions">
+                    <button class="deck-btn deck-btn-reveal" id="btnReveal" onclick="toggleFlip()" data-de="Antwort aufdecken" data-en="Reveal answer">Antwort aufdecken</button>
+                    <button class="deck-btn deck-btn-no hidden" id="btnNo" onclick="flingCard(false)" data-de="✕ Nochmal" data-en="✕ Again">✕ Nochmal</button>
+                    <button class="deck-btn deck-btn-ok hidden" id="btnOk" onclick="flingCard(true)" data-de="✓ Gewusst" data-en="✓ Got it">✓ Gewusst</button>
                 </div>
             </div>
         </section>
 
         <!-- Features -->
         <section class="block" id="features">
-            <h2 class="sec-title" data-de="Alles, was beim Lernen zählt<span class='dot'>.</span>" data-en="Everything that matters<span class='dot'>.</span>">Alles, was beim Lernen zählt<span class="dot">.</span></h2>
+            <h2 class="sec-title" data-de="Alles, was beim Lernen zählt<span style='color:var(--accent)'>.</span>" data-en="Everything that matters<span style='color:var(--accent)'>.</span>">Alles, was beim Lernen zählt<span style="color:var(--accent)">.</span></h2>
             <p class="sec-sub" data-de="Kein überladenes Gamification-Chaos – nur schnelle, durchdachte Werkzeuge für Schule, Studium und Alltag." data-en="No noisy gamification clutter — just fast, thoughtful tools for school, university, and everyday study.">
                 Kein überladenes Gamification-Chaos – nur schnelle, durchdachte Werkzeuge für Schule, Studium und Alltag.
             </p>
@@ -558,9 +755,9 @@
 
         <!-- Free vs Pro -->
         <section class="block" id="pro">
-            <h2 class="sec-title" data-de="Fair &amp; transparent<span class='dot'>.</span>" data-en="Fair &amp; transparent<span class='dot'>.</span>">Fair &amp; transparent<span class="dot">.</span></h2>
-            <p class="sec-sub" data-de="Alle Grundfunktionen bleiben dauerhaft kostenlos – ohne Werbung, ohne Datenverkauf." data-en="All core learning tools stay free forever — no ads, no data harvesting.">
-                Alle Grundfunktionen bleiben dauerhaft kostenlos – ohne Werbung, ohne Datenverkauf.
+            <h2 class="sec-title" data-de="Fair &amp; transparent<span style='color:var(--accent)'>.</span>" data-en="Fair &amp; transparent<span style='color:var(--accent)'>.</span>">Fair &amp; transparent<span style="color:var(--accent)">.</span></h2>
+            <p class="sec-sub" data-de="Alle Grundfunktionen in <span class='logo'>voCab<span class='dot'>.</span></span> bleiben dauerhaft kostenlos – ohne Werbung, ohne Datenverkauf." data-en="All core learning tools in <span class='logo'>voCab<span class='dot'>.</span></span> stay free forever — no ads, no data harvesting.">
+                Alle Grundfunktionen in <span class="logo">voCab<span class="dot">.</span></span> bleiben dauerhaft kostenlos – ohne Werbung, ohne Datenverkauf.
             </p>
             <div class="pricing-grid">
                 <div class="price-card">
@@ -577,7 +774,7 @@
                 </div>
                 <div class="price-card pro">
                     <div style="display:flex;justify-content:space-between;align-items:center;">
-                        <span style="font-family:'Outfit',sans-serif;font-weight:700;color:var(--gold);">voCab. PRO</span>
+                        <span class="logo logo-pro" style="font-size:1.15rem;">voCab<span class="dot">.</span><span class="pro-tag">PRO</span></span>
                         <span class="pro-chip" data-de="OHNE WERBUNG" data-en="NO ADS">OHNE WERBUNG</span>
                     </div>
                     <div class="price-num">1,99 € <span style="font-size:1rem;font-weight:500;color:var(--muted);" data-de="/ Monat · oder 14,99 € Lifetime" data-en="/ mo · or €14.99 Lifetime">/ Monat · oder 14,99 € Lifetime</span></div>
@@ -597,7 +794,7 @@
         <section class="block" id="download">
             <div class="dl-card">
                 <div>
-                    <h2 data-de="voCab. ausprobieren<span class='dot'>.</span>" data-en="Try voCab<span class='dot'>.</span>">voCab. ausprobieren<span class="dot">.</span></h2>
+                    <h2 data-de="<span class='logo'>voCab<span class='dot'>.</span></span> ausprobieren" data-en="Try <span class='logo'>voCab<span class='dot'>.</span></span>"><span class="logo">voCab<span class="dot">.</span></span> ausprobieren</h2>
                     <p data-de="Aktuelle Android-Beta (v2.2.0, Android 10+) direkt testen. Google-Play-Store-Veröffentlichung folgt bald." data-en="Test the latest Android beta (v2.2.0, Android 10+) directly. Google Play Store release coming soon.">
                         Aktuelle Android-Beta (v2.2.0, Android 10+) direkt testen. Google-Play-Store-Veröffentlichung folgt bald.
                     </p>
@@ -613,7 +810,7 @@
 
     <footer>
         <div class="wrap foot-row">
-            <div>© 2026 <strong style="color:var(--ink);font-family:'Outfit',sans-serif;">voCab<span class="dot">.</span></strong> · <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a></div>
+            <div>© 2026 <span class="logo">voCab<span class="dot">.</span></span> · <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a></div>
             <div class="foot-links">
                 <a href="impressum.html" data-de="Impressum" data-en="Legal Notice">Impressum</a>
                 <a href="privacy.html" data-de="Datenschutz" data-en="Privacy Policy">Datenschutz</a>
@@ -623,16 +820,47 @@
 
     <script>
         const cards = [
-            { num: '#01/04 · DEMO', front: 'serendipity', back: 'glückliche Fügung', article: 'die', pill: 'pill-die', color: '#f472b6', ex: '“Finding that café was pure serendipity.”' },
-            { num: '#02/04 · DEMO', front: 'wanderlust', back: 'Fernweh', article: 'das', pill: 'pill-das', color: '#34d399', ex: '“Her wanderlust took her across Japan.”' },
-            { num: '#03/04 · DEMO', front: 'weltschmerz', back: 'Weltschmerz', article: 'der', pill: 'pill-der', color: '#60a5fa', ex: '“A quiet evening filled with weltschmerz.”' },
-            { num: '#04/04 · DEMO', front: 'to improve', back: 'verbessern', article: null, pill: '', color: '#2ce09b', ex: '“Practice daily to improve steadily.”' }
+            { front: 'serendipity', back: 'glückliche Fügung', article: 'die', pill: 'pill-die', color: '#f472b6', ex: '“Finding that café was pure serendipity.”' },
+            { front: 'wanderlust', back: 'Fernweh', article: 'das', pill: 'pill-das', color: '#34d399', ex: '“Her wanderlust took her across Japan.”' },
+            { front: 'weltschmerz', back: 'Weltschmerz', article: 'der', pill: 'pill-der', color: '#60a5fa', ex: '“A quiet evening filled with weltschmerz.”' },
+            { front: 'to improve', back: 'verbessern', article: null, pill: '', color: '#2ce09b', ex: '“Practice daily to improve steadily.”' }
         ];
+
         let idx = 0;
+        let reviewed = 0;
+        let isFlipped = false;
+        let isDragging = false;
+        let isAnimating = false;
+        let pointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let currentX = 0;
+        let movedEnough = false;
+        let samples = [];
+
+        const THRESHOLD = 105;
+        const FLING_X = 460;
+        const VELOCITY_DISMISS = 0.55; // px/ms
+
+        const cardEl = document.getElementById('swipeCard');
+        const flipperEl = document.getElementById('cardFlipper');
+        const ghost1 = document.getElementById('ghost1');
+        const ghost2 = document.getElementById('ghost2');
+        const stampOk = document.getElementById('stampOk');
+        const stampNo = document.getElementById('stampNo');
+        const edgeGlow = document.getElementById('edgeGlow');
+        const btnReveal = document.getElementById('btnReveal');
+        const btnNo = document.getElementById('btnNo');
+        const btnOk = document.getElementById('btnOk');
+        const barFill = document.getElementById('deckBarFill');
+
+        function pad2(n) { return String(n).padStart(2, '0'); }
 
         function renderCard() {
             const c = cards[idx];
-            document.getElementById('cardNum').textContent = c.num;
+            document.getElementById('deckNow').textContent = pad2(idx + 1);
+            document.getElementById('deckTot').textContent = '/ ' + pad2(cards.length);
+            document.getElementById('cardNum').textContent = `#${pad2(idx + 1)}/${pad2(cards.length)} · DEMO`;
             document.getElementById('cardFront').textContent = c.front;
             document.getElementById('cardBack').textContent = c.back;
             document.getElementById('cardExample').textContent = c.ex;
@@ -646,18 +874,183 @@
             } else {
                 art.style.display = 'none';
             }
+            const pct = ((reviewed % cards.length) / cards.length) * 100;
+            barFill.style.width = `${pct}%`;
         }
 
-        function flipCard() {
-            document.getElementById('demoCard').classList.toggle('flipped');
+        function setFlipped(next) {
+            isFlipped = next;
+            flipperEl.classList.toggle('flipped', isFlipped);
+            btnReveal.classList.toggle('hidden', isFlipped);
+            btnNo.classList.toggle('hidden', !isFlipped);
+            btnOk.classList.toggle('hidden', !isFlipped);
         }
 
-        function nextCard() {
-            const el = document.getElementById('demoCard');
-            el.classList.remove('flipped');
-            idx = (idx + 1) % cards.length;
-            setTimeout(renderCard, 120);
+        function toggleFlip() {
+            if (isAnimating) return;
+            setFlipped(!isFlipped);
         }
+
+        function applyDragVisuals(dx) {
+            const frac = Math.max(-1, Math.min(1, dx / THRESHOLD));
+            const absFrac = Math.abs(frac);
+            const lift = 1 + 0.018 * absFrac;
+            const rot = Math.max(-14, Math.min(14, dx / 22));
+            const exitAlpha = Math.max(0, Math.min(1, 1 - Math.abs(dx) / (FLING_X * 1.05)));
+
+            cardEl.style.transform = `translate3d(${dx}px, 0, 0) rotate(${rot}deg) scale(${lift})`;
+            cardEl.style.opacity = String(exitAlpha);
+
+            // Live ghost card pull-up (matches Android TestScreen.kt!)
+            ghost1.style.transform = `translateY(${10 - 10 * absFrac}px) scale(${0.945 + 0.055 * absFrac})`;
+            ghost1.style.opacity = String(0.65 + 0.35 * absFrac);
+            ghost2.style.transform = `translateY(${20 - 10 * absFrac}px) scale(${0.89 + 0.055 * absFrac})`;
+            ghost2.style.opacity = String(0.34 + 0.31 * absFrac);
+
+            // Unrotated swipe stamps
+            stampOk.style.opacity = frac > 0.08 ? String(Math.min(1, (frac - 0.08) / 0.65)) : '0';
+            stampNo.style.opacity = frac < -0.08 ? String(Math.min(1, (-frac - 0.08) / 0.65)) : '0';
+
+            // Ambient edge glow
+            if (absFrac > 0.06) {
+                const alpha = Math.min(0.24, absFrac * 0.24);
+                edgeGlow.style.opacity = '1';
+                edgeGlow.style.background = frac >= 0
+                    ? `linear-gradient(90deg, transparent 58%, rgba(34, 197, 94, ${alpha}))`
+                    : `linear-gradient(270deg, transparent 58%, rgba(239, 68, 68, ${alpha}))`;
+            } else {
+                edgeGlow.style.opacity = '0';
+            }
+        }
+
+        function snapBack() {
+            isAnimating = true;
+            cardEl.style.transition = 'transform 0.30s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.2s ease';
+            ghost1.style.transition = 'transform 0.30s var(--ease-spring), opacity 0.22s ease';
+            ghost2.style.transition = 'transform 0.30s var(--ease-spring), opacity 0.22s ease';
+            applyDragVisuals(0);
+            setTimeout(() => {
+                cardEl.style.transition = '';
+                ghost1.style.transition = '';
+                ghost2.style.transition = '';
+                isAnimating = false;
+            }, 300);
+        }
+
+        function flingCard(isRight) {
+            if (isAnimating) return;
+            isAnimating = true;
+            barFill.style.background = isRight ? 'var(--green)' : 'var(--red)';
+
+            const target = isRight ? FLING_X : -FLING_X;
+            cardEl.style.transition = 'transform 0.14s cubic-bezier(0.4, 0, 1, 1), opacity 0.14s ease';
+            ghost1.style.transition = 'transform 0.16s var(--ease-spring), opacity 0.16s ease';
+            ghost2.style.transition = 'transform 0.16s var(--ease-spring), opacity 0.16s ease';
+            applyDragVisuals(target);
+
+            setTimeout(() => {
+                reviewed += 1;
+                idx = (idx + 1) % cards.length;
+                setFlipped(false);
+                renderCard();
+
+                // Reset instantly slightly scaled down, then pop cleanly in!
+                cardEl.style.transition = 'none';
+                ghost1.style.transition = 'none';
+                ghost2.style.transition = 'none';
+                stampOk.style.opacity = '0';
+                stampNo.style.opacity = '0';
+                edgeGlow.style.opacity = '0';
+                ghost1.style.transform = 'translateY(10px) scale(0.945)';
+                ghost1.style.opacity = '0.65';
+                ghost2.style.transform = 'translateY(20px) scale(0.89)';
+                ghost2.style.opacity = '0.34';
+                cardEl.style.transform = 'translate3d(0, 6px, 0) scale(0.965)';
+                cardEl.style.opacity = '0.78';
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        cardEl.style.transition = 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease';
+                        cardEl.style.transform = 'translate3d(0, 0, 0) scale(1)';
+                        cardEl.style.opacity = '1';
+                        setTimeout(() => {
+                            cardEl.style.transition = '';
+                            barFill.style.background = 'var(--accent)';
+                            isAnimating = false;
+                        }, 190);
+                    });
+                });
+            }, 145);
+        }
+
+        cardEl.addEventListener('pointerdown', (e) => {
+            if (isAnimating || (e.pointerType === 'mouse' && e.button !== 0)) return;
+            isDragging = true;
+            pointerId = e.pointerId;
+            startX = e.clientX;
+            startY = e.clientY;
+            currentX = 0;
+            movedEnough = false;
+            samples = [{ x: e.clientX, t: performance.now() }];
+            cardEl.classList.add('dragging');
+            cardEl.setPointerCapture(pointerId);
+        });
+
+        cardEl.addEventListener('pointermove', (e) => {
+            if (!isDragging || e.pointerId !== pointerId) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            if (!movedEnough) {
+                if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+                    // Let vertical page scroll win on touch if clearly vertical
+                    if (Math.abs(dy) > Math.abs(dx) * 1.25 && Math.abs(dx) < 16) {
+                        isDragging = false;
+                        cardEl.classList.remove('dragging');
+                        snapBack();
+                        return;
+                    }
+                    movedEnough = true;
+                } else {
+                    return;
+                }
+            }
+            currentX = dx;
+            const now = performance.now();
+            samples.push({ x: e.clientX, t: now });
+            if (samples.length > 6) samples.shift();
+            applyDragVisuals(dx);
+        });
+
+        function endDrag(e) {
+            if (!isDragging || e.pointerId !== pointerId) return;
+            isDragging = false;
+            cardEl.classList.remove('dragging');
+            try { cardEl.releasePointerCapture(pointerId); } catch (_) {}
+
+            if (!movedEnough) {
+                toggleFlip();
+                return;
+            }
+
+            let vx = 0;
+            if (samples.length >= 2) {
+                const first = samples[0];
+                const last = samples[samples.length - 1];
+                const dt = Math.max(16, last.t - first.t);
+                vx = (last.x - first.x) / dt;
+            }
+            const flickRight = vx >= VELOCITY_DISMISS && currentX > THRESHOLD * 0.22;
+            const flickLeft = vx <= -VELOCITY_DISMISS && currentX < -THRESHOLD * 0.22;
+
+            if (Math.abs(currentX) >= THRESHOLD || flickRight || flickLeft) {
+                flingCard((flickRight || flickLeft) ? flickRight : currentX > 0);
+            } else {
+                snapBack();
+            }
+        }
+
+        cardEl.addEventListener('pointerup', endDrag);
+        cardEl.addEventListener('pointercancel', endDrag);
 
         function setLang(lang) {
             const isDe = lang === 'de';
@@ -669,6 +1062,8 @@
                 el.innerHTML = isDe ? el.getAttribute('data-de') : el.getAttribute('data-en');
             });
         }
+
+        renderCard();
     </script>
 </body>
 </html>
