@@ -130,33 +130,76 @@
             padding: 6px 4px;
             border-radius: 12px;
         }
-        .tab-bar {
-            display: inline-flex;
-            background: var(--surface-high);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 3px;
-            gap: 2px;
-        }
-        .tab-link {
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            font-size: 0.86rem;
-            color: var(--muted);
-            padding: 7px 14px;
-            min-height: 36px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            white-space: nowrap;
-            transition: background 0.18s, color 0.18s;
-        }
-        .tab-link:hover { color: var(--ink); }
-        .tab-link.active { background: var(--accent); color: var(--accent-on); font-weight: 700; }
         .nav-right {
             display: flex;
             align-items: center;
             gap: 10px;
+        }
+
+        /* Floating app-identical frosted-glass Bottom NavBar */
+        .app-navbar-wrap {
+            position: fixed;
+            bottom: 18px;
+            left: 0;
+            right: 0;
+            z-index: 60;
+            display: flex;
+            justify-content: center;
+            padding: 0 16px;
+            pointer-events: none;
+        }
+        .app-navbar {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px;
+            border-radius: 999px;
+            background: rgba(23, 26, 35, 0.78);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+        .app-nav-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 46px;
+            padding: 0 16px;
+            border-radius: 999px;
+            color: var(--muted);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: background 0.28s var(--ease-spring), color 0.2s ease, padding 0.28s var(--ease-spring), transform 0.16s var(--ease-spring);
+        }
+        .app-nav-item svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .app-nav-item:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+        .app-nav-item:active { transform: scale(0.94); }
+        .app-nav-item.active {
+            background: var(--accent);
+            color: var(--accent-on);
+            padding: 0 22px;
+        }
+
+        /* Smooth page transition animation matching the app */
+        @keyframes vocabPageEnter {
+            from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.99); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        main.wrap {
+            animation: vocabPageEnter 0.34s var(--ease-spring) both;
+            transition: opacity 0.16s ease, transform 0.16s ease;
+        }
+        main.wrap.leaving {
+            opacity: 0;
+            transform: translate3d(0, 8px, 0) scale(0.992);
         }
         .lang-switch {
             display: inline-flex;
@@ -749,7 +792,7 @@
         /* Footer */
         footer {
             border-top: 1px solid var(--border);
-            padding: 28px 0 44px;
+            padding: 28px 0 108px;
             color: var(--muted);
             font-size: 0.9rem;
         }
@@ -797,10 +840,6 @@
     <header>
         <div class="wrap nav">
             <a href="index.html" class="brand logo" aria-label="voCab. Startseite">voCab<span class="dot">.</span></a>
-            <nav class="tab-bar" aria-label="Seiten">
-                <a href="index.html" class="tab-link active" data-de="Start" data-en="Home">Start</a>
-                <a href="details.html" class="tab-link" data-de="Alle Features" data-en="All Features">Alle Features</a>
-            </nav>
             <div class="nav-right">
                 <div class="lang-switch" role="tablist" aria-label="Language">
                     <button class="lang-btn active" onclick="setLang('de')">DE</button>
@@ -1096,6 +1135,20 @@
             </div>
         </div>
     </footer>
+
+    <!-- App-identical floating frosted-glass bottom NavBar -->
+    <div class="app-navbar-wrap">
+        <nav class="app-navbar" aria-label="Hauptnavigation">
+            <a href="index.html" class="app-nav-item active" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+                <span data-de="Start" data-en="Home">Start</span>
+            </a>
+            <a href="details.html" class="app-nav-item" onclick="return navigateSmooth(event, 'details.html')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+                <span data-de="Features" data-en="Features">Features</span>
+            </a>
+        </nav>
+    </div>
 
     <script>
         const baseCards = [
@@ -1434,6 +1487,14 @@
                 btn.textContent = uiLang === 'de' ? 'Kopiert ✓' : 'Copied ✓';
                 setTimeout(() => { btn.textContent = uiLang === 'de' ? 'Kopieren' : 'Copy'; }, 1600);
             });
+        }
+
+        function navigateSmooth(e, url) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return true;
+            e.preventDefault();
+            document.querySelector('main.wrap')?.classList.add('leaving');
+            setTimeout(() => { window.location.href = url; }, 165);
+            return false;
         }
 
         function setLang(lang) {
