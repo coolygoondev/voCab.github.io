@@ -130,22 +130,29 @@
             padding: 6px 4px;
             border-radius: 12px;
         }
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.94rem;
-            color: var(--muted);
-        }
-        .nav-links a {
-            padding: 10px 14px;
+        .tab-bar {
+            display: inline-flex;
+            background: var(--surface-high);
+            border: 1px solid var(--border);
             border-radius: 999px;
-            min-height: 40px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .tab-link {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.86rem;
+            color: var(--muted);
+            padding: 7px 14px;
+            min-height: 36px;
+            border-radius: 999px;
             display: inline-flex;
             align-items: center;
-            transition: color 0.15s, background 0.15s;
+            white-space: nowrap;
+            transition: background 0.18s, color 0.18s;
         }
-        .nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+        .tab-link:hover { color: var(--ink); }
+        .tab-link.active { background: var(--accent); color: var(--accent-on); font-weight: 700; }
         .nav-right {
             display: flex;
             align-items: center;
@@ -628,6 +635,108 @@
         }
         .dl-card p { color: var(--muted); margin: 0; max-width: 540px; }
 
+        /* Comparison Table */
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow-x: auto;
+        }
+        table.cmp {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            min-width: 620px;
+        }
+        table.cmp th, table.cmp td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        table.cmp tr:last-child td { border-bottom: none; }
+        table.cmp th {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--muted);
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        table.cmp th.col-vocab { color: var(--accent); }
+        table.cmp td.row-label { font-weight: 600; color: var(--ink); white-space: nowrap; }
+        .cmp-notes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .cmp-note {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        .cmp-note strong { color: var(--ink); }
+
+        /* Beta Security & SHA-256 Box */
+        .sec-box {
+            margin-top: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .sec-box h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.12rem;
+            margin: 0;
+        }
+        .sec-points {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        .sec-points strong { display: block; color: var(--ink); margin-bottom: 2px; }
+        .hash-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface-high);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+        .hash-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            color: var(--accent);
+            word-break: break-all;
+            flex: 1;
+            min-width: 220px;
+        }
+        .hash-btn {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            border-radius: 999px;
+            padding: 7px 14px;
+            min-height: 36px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .hash-btn:hover { border-color: var(--accent); color: var(--accent); }
+
         /* Footer */
         footer {
             border-top: 1px solid var(--border);
@@ -663,12 +772,13 @@
             .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 36px; }
             .grid { grid-template-columns: 1fr 1fr; }
             .pricing-grid { grid-template-columns: 1fr; }
-            .nav-links { display: none; }
+            .cmp-notes, .sec-points { grid-template-columns: 1fr; }
         }
         @media (max-width: 560px) {
             .grid { grid-template-columns: 1fr; }
             .dl-card { padding: 24px; }
             .btn-nav-dl { display: none; }
+            .tab-link { padding: 6px 10px; font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -677,11 +787,10 @@
 
     <header>
         <div class="wrap nav">
-            <a href="#" class="brand logo" aria-label="voCab. Startseite">voCab<span class="dot">.</span></a>
-            <nav class="nav-links" aria-label="Navigation">
-                <a href="#features" data-de="Features" data-en="Features">Features</a>
-                <a href="#pro" data-de="Free &amp; Pro" data-en="Free &amp; Pro">Free &amp; Pro</a>
-                <a href="#download" data-de="Download" data-en="Download">Download</a>
+            <a href="index.html" class="brand logo" aria-label="voCab. Startseite">voCab<span class="dot">.</span></a>
+            <nav class="tab-bar" aria-label="Seiten">
+                <a href="index.html" class="tab-link active" data-de="Start" data-en="Home">Start</a>
+                <a href="details.html" class="tab-link" data-de="Alle Features" data-en="All Features">Alle Features</a>
             </nav>
             <div class="nav-right">
                 <div class="lang-switch" role="tablist" aria-label="Language">
@@ -699,7 +808,7 @@
             <div>
                 <div class="eyebrow">
                     <span class="eyebrow-dot"></span>
-                    <span data-de="Android · Beta v2.2.1 · Offline-first" data-en="Android · Beta v2.2.1 · Offline-first">Android · Beta v2.2.1 · Offline-first</span>
+                    <span data-de="Android · Beta v2.3.0 · Offline-first" data-en="Android · Beta v2.3.0 · Offline-first">Android · Beta v2.3.0 · Offline-first</span>
                 </div>
                 <h1 data-de="Ruhig Vokabeln lernen<span style='color:var(--accent)'>.</span> Ohne Lärm<span style='color:var(--accent)'>.</span>" data-en="Learn vocabulary calmly<span style='color:var(--accent)'>.</span> Zero noise<span style='color:var(--accent)'>.</span>">
                     Ruhig Vokabeln lernen<span style="color:var(--accent)">.</span> Ohne Lärm<span style="color:var(--accent)">.</span>
@@ -708,11 +817,11 @@
                     <span class="logo">voCab<span class="dot">.</span></span> verbindet SM-2 Spaced Repetition, Foto-Scan, QR-Sharing und 34+ Weltsprachen in einem klaren Editorial-Ink-Design – ohne Account und ohne Tracking.
                 </p>
                 <div class="cta-row">
-                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases/tag/v2.2.1" target="_blank" rel="noopener" data-de="Beta-APK laden (v2.2.1)" data-en="Get Beta APK (v2.2.1)">
-                        Beta-APK laden (v2.2.1)
+                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="Beta-APK laden (v2.3.0)" data-en="Get Beta APK (v2.3.0)">
+                        Beta-APK laden (v2.3.0)
                     </a>
-                    <a class="btn btn-secondary" href="#features" data-de="Alle Features ansehen" data-en="Explore features">
-                        Alle Features ansehen
+                    <a class="btn btn-secondary" href="details.html" data-de="Alle Features &amp; Screenshots →" data-en="All features &amp; screenshots →">
+                        Alle Features &amp; Screenshots →
                     </a>
                 </div>
                 <div class="hero-meta">
@@ -870,19 +979,93 @@
             </div>
         </section>
 
-        <!-- Download -->
+        <!-- Honest Comparison: voCab. vs AnkiDroid vs Quizlet -->
+        <section class="block" id="compare">
+            <h2 class="sec-title" data-de="Ehrlicher Vergleich<span style='color:var(--accent)'>.</span>" data-en="Honest comparison<span style='color:var(--accent)'>.</span>">Ehrlicher Vergleich<span style="color:var(--accent)">.</span></h2>
+            <p class="sec-sub" data-de="Keine App passt für alle – hier siehst du offen, wann <span class='logo'>voCab<span class='dot'>.</span></span>, AnkiDroid oder Quizlet die bessere Wahl ist." data-en="No single app fits everyone — here is an honest look at when <span class='logo'>voCab<span class='dot'>.</span></span>, AnkiDroid, or Quizlet makes the most sense.">
+                Keine App passt für alle – hier siehst du offen, wann <span class="logo">voCab<span class="dot">.</span></span>, AnkiDroid oder Quizlet die bessere Wahl ist.
+            </p>
+            <div class="table-wrap">
+                <table class="cmp">
+                    <thead>
+                        <tr>
+                            <th data-de="Merkmal" data-en="Feature">Merkmal</th>
+                            <th class="col-vocab"><span class="logo">voCab<span class="dot">.</span></span> (Beta)</th>
+                            <th>AnkiDroid</th>
+                            <th>Quizlet</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="row-label" data-de="Algorithmus" data-en="Algorithm">Algorithmus</td>
+                            <td data-de="SM-2 + direkte Wiederholungsrunde" data-en="SM-2 + instant retry round">SM-2 + direkte Wiederholungsrunde</td>
+                            <td data-de="SM-2 / FSRS (sehr anpassbar)" data-en="SM-2 / FSRS (highly tunable)">SM-2 / FSRS (sehr anpassbar)</td>
+                            <td data-de="Eigener Lernmodus" data-en="Proprietary study mode">Eigener Lernmodus</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label" data-de="Account &amp; Cloud" data-en="Account &amp; Cloud">Account &amp; Cloud</td>
+                            <td data-de="Kein Account, 100 % lokal" data-en="No account, 100% local">Kein Account, 100 % lokal</td>
+                            <td data-de="Optional (AnkiWeb-Sync)" data-en="Optional (AnkiWeb sync)">Optional (AnkiWeb-Sync)</td>
+                            <td data-de="Account-Zwang, Cloud" data-en="Account required, cloud">Account-Zwang, Cloud</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label" data-de="Import &amp; Teilen" data-en="Import &amp; Sharing">Import &amp; Teilen</td>
+                            <td data-de="Offline-Foto-Scan, kompakter QR-Code, TSV" data-en="Offline photo scan, compact QR code, TSV">Offline-Foto-Scan, kompakter QR-Code, TSV</td>
+                            <td data-de="Community-Decks, CSV/TSV" data-en="Community decks, CSV/TSV">Community-Decks, CSV/TSV</td>
+                            <td data-de="Große Community-Sets, Scan" data-en="Huge community sets, scan">Große Community-Sets, Scan</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label" data-de="Besonderheiten" data-en="Standout">Besonderheiten</td>
+                            <td data-de="Artikel-Farben, Prüfungs-PDF (A4), adaptive Widgets" data-en="Article colors, A4 exam PDF, adaptive widgets">Artikel-Farben, Prüfungs-PDF (A4), adaptive Widgets</td>
+                            <td data-de="Add-ons &amp; volle Power-User-Kontrolle" data-en="Add-ons &amp; power-user control">Add-ons &amp; volle Power-User-Kontrolle</td>
+                            <td data-de="Spielerische Modi, Fokus auf Schule" data-en="Playful modes, school focus">Spielerische Modi, Fokus auf Schule</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label" data-de="Preismodell" data-en="Pricing">Preismodell</td>
+                            <td data-de="Kostenlos · Pro optional (1,99 €/Mt. oder 14,99 € einmalig)" data-en="Free · Pro optional (€1.99/mo or €14.99 once)">Kostenlos · Pro optional (1,99 €/Mt. oder 14,99 € einmalig)</td>
+                            <td data-de="Android komplett kostenlos" data-en="Free on Android">Android komplett kostenlos</td>
+                            <td data-de="Freemium (vieles im Abo)" data-en="Freemium (many features paywalled)">Freemium (vieles im Abo)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cmp-notes">
+                <div class="cmp-note" data-de="<strong>Wähle <span class='logo'>voCab<span class='dot'>.</span></span>,</strong> wenn du eine moderne, ruhige App ohne Account suchst, Buchseiten offline scannen willst und Artikel-Farben oder druckbare A4-Übungsblätter schätzt." data-en="<strong>Pick <span class='logo'>voCab<span class='dot'>.</span></span></strong> if you want a calm, modern app with no account, offline textbook scanning, article colors, and printable A4 exam sheets."><strong>Wähle <span class="logo">voCab<span class="dot">.</span></span>,</strong> wenn du eine moderne, ruhige App ohne Account suchst, Buchseiten offline scannen willst und Artikel-Farben oder druckbare A4-Übungsblätter schätzt.</div>
+                <div class="cmp-note" data-de="<strong>Wähle AnkiDroid,</strong> wenn du riesige Wissensmengen (z. B. fürs Studium) kostenlos zwischen PC und Smartphone synchronisieren willst." data-en="<strong>Pick AnkiDroid</strong> if you want to sync huge study decks between PC and phone completely for free."><strong>Wähle AnkiDroid,</strong> wenn du riesige Wissensmengen (z. B. fürs Studium) kostenlos zwischen PC und Smartphone synchronisieren willst.</div>
+                <div class="cmp-note" data-de="<strong>Wähle Quizlet,</strong> wenn du fertige Vokabelsets anderer Schüler und möglichst spielerische Lernmodi suchst." data-en="<strong>Pick Quizlet</strong> if you want ready-made community decks and playful study games."><strong>Wähle Quizlet,</strong> wenn du fertige Vokabelsets anderer Schüler und möglichst spielerische Lernmodi suchst.</div>
+            </div>
+        </section>
+
+        <!-- Download & Beta Security -->
         <section class="block" id="download">
             <div class="dl-card">
                 <div>
                     <h2 data-de="<span class='logo'>voCab<span class='dot'>.</span></span> ausprobieren" data-en="Try <span class='logo'>voCab<span class='dot'>.</span></span>"><span class="logo">voCab<span class="dot">.</span></span> ausprobieren</h2>
-                    <p data-de="Aktuelle Android-Beta (v2.2.1, Android 10+) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald." data-en="Download the latest Android beta (v2.2.1, Android 10+) directly from GitHub Releases. Google Play Store release coming soon.">
-                        Aktuelle Android-Beta (v2.2.1, Android 10+) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald.
+                    <p data-de="Aktuelle Android-Beta (v2.3.0, Android 10+, ~90 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 30–35 MB)." data-en="Download the latest Android beta (v2.3.0, Android 10+, ~90 MB universal APK) from GitHub Releases. Google Play Store release coming soon (~30–35 MB).">
+                        Aktuelle Android-Beta (v2.3.0, Android 10+, ~90 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 30–35 MB).
                     </p>
                 </div>
                 <div class="cta-row">
-                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases/tag/v2.2.1" target="_blank" rel="noopener" data-de="APK auf GitHub laden (v2.2.1)" data-en="Download APK on GitHub (v2.2.1)">
-                        APK auf GitHub laden (v2.2.1)
+                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="APK auf GitHub laden (v2.3.0)" data-en="Download APK on GitHub (v2.3.0)">
+                        APK auf GitHub laden (v2.3.0)
                     </a>
+                    <a class="btn btn-secondary" href="https://www.virustotal.com/" target="_blank" rel="noopener" data-de="Bei VirusTotal prüfen ↗" data-en="Verify on VirusTotal ↗">
+                        Bei VirusTotal prüfen ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="sec-box">
+                <h3 data-de="Beta-Sicherheit &amp; Transparenz" data-en="Beta security &amp; transparency">Beta-Sicherheit &amp; Transparenz</h3>
+                <div class="sec-points">
+                    <div data-de="<strong>Kein Account &amp; kein Tracking</strong>Alle Vokabeln und Fortschritte bleiben zu 100 % lokal auf deinem Gerät (Room &amp; DataStore)." data-en="<strong>No account &amp; no tracking</strong>All vocabulary and progress stay 100% local on your device (Room &amp; DataStore)."><strong>Kein Account &amp; kein Tracking</strong>Alle Vokabeln und Fortschritte bleiben zu 100 % lokal auf deinem Gerät (Room &amp; DataStore).</div>
+                    <div data-de="<strong>Minimale Berechtigungen</strong>Kamera nur beim aktiven Foto- oder QR-Scan. Benachrichtigungen optional für lokale Erinnerungen." data-en="<strong>Minimal permissions</strong>Camera only during active photo or QR scans. Notifications optional for local reminders."><strong>Minimale Berechtigungen</strong>Kamera nur beim aktiven Foto- oder QR-Scan. Benachrichtigungen optional für lokale Erinnerungen.</div>
+                    <div data-de="<strong>Prüfung vor Installation</strong>Da Sideloading noch ohne Play-Protect-Store-Check läuft, findest du hier den offiziellen SHA-256-Hash." data-en="<strong>Verify before installing</strong>While in open beta outside Play Store, verify your download using the official SHA-256 hash below."><strong>Prüfung vor Installation</strong>Da Sideloading noch ohne Play-Protect-Store-Check läuft, findest du hier den offiziellen SHA-256-Hash.</div>
+                </div>
+                <div class="hash-row">
+                    <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.8rem;color:var(--muted);">SHA-256 (v2.3.0):</span>
+                    <code class="hash-code" id="shaHash">004259FB20E7BF83DE9F038F9847F89D2C1FD38E2A864D790B1455F55A2CDA28</code>
+                    <button class="hash-btn" id="copyHashBtn" onclick="copySha256()" data-de="Kopieren" data-en="Copy">Kopieren</button>
                 </div>
             </div>
         </section>
@@ -892,6 +1075,7 @@
         <div class="wrap foot-row">
             <div>© 2026 <span class="logo">voCab<span class="dot">.</span></span> · <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a></div>
             <div class="foot-links">
+                <a href="details.html" data-de="Alle Features" data-en="All Features">Alle Features</a>
                 <a href="impressum.html" data-de="Impressum" data-en="Legal Notice">Impressum</a>
                 <a href="privacy.html" data-de="Datenschutz" data-en="Privacy Policy">Datenschutz</a>
             </div>
@@ -1227,6 +1411,15 @@
 
         cardEl.addEventListener('pointerup', endDrag);
         cardEl.addEventListener('pointercancel', endDrag);
+
+        function copySha256() {
+            const hash = document.getElementById('shaHash').textContent.trim();
+            const btn = document.getElementById('copyHashBtn');
+            navigator.clipboard?.writeText(hash).then(() => {
+                btn.textContent = uiLang === 'de' ? 'Kopiert ✓' : 'Copied ✓';
+                setTimeout(() => { btn.textContent = uiLang === 'de' ? 'Kopieren' : 'Copy'; }, 1600);
+            });
+        }
 
         function setLang(lang) {
             uiLang = lang;
