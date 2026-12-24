@@ -150,6 +150,7 @@
         }
         .app-navbar {
             pointer-events: auto;
+            position: relative;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -160,46 +161,72 @@
             -webkit-backdrop-filter: blur(22px) saturate(140%);
             box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.08);
         }
+        .nav-pill {
+            position: absolute;
+            top: 7px;
+            bottom: 7px;
+            left: 0;
+            border-radius: 999px;
+            background: var(--accent);
+            pointer-events: none;
+            z-index: 0;
+            transition: transform 0.34s cubic-bezier(0.22, 1.15, 0.36, 1), width 0.34s cubic-bezier(0.22, 1.15, 0.36, 1);
+            will-change: transform, width;
+        }
         .app-nav-item {
+            position: relative;
+            z-index: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             height: 46px;
-            padding: 0 16px;
+            padding: 0 20px;
             border-radius: 999px;
             color: var(--muted);
             font-family: 'Outfit', sans-serif;
             font-weight: 700;
             font-size: 0.9rem;
             white-space: nowrap;
-            transition: background 0.28s var(--ease-spring), color 0.2s ease, padding 0.28s var(--ease-spring), transform 0.16s var(--ease-spring);
+            transition: color 0.22s ease, transform 0.16s var(--ease-spring);
         }
         .app-nav-item svg {
             width: 20px;
             height: 20px;
             flex-shrink: 0;
         }
-        .app-nav-item:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+        .app-nav-item:hover { color: var(--ink); }
         .app-nav-item:active { transform: scale(0.94); }
         .app-nav-item.active {
-            background: var(--accent);
             color: var(--accent-on);
-            padding: 0 22px;
         }
 
-        /* Smooth page transition animation matching the app */
-        @keyframes vocabPageEnter {
-            from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.99); }
-            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        /* Pure horizontal slide page transition matching app tab switching */
+        @keyframes slideInFromRight {
+            from { opacity: 0.2; transform: translate3d(46px, 0, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes slideInFromLeft {
+            from { opacity: 0.2; transform: translate3d(-46px, 0, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         main.wrap {
-            animation: vocabPageEnter 0.34s var(--ease-spring) both;
-            transition: opacity 0.16s ease, transform 0.16s ease;
+            transition: opacity 0.19s ease, transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, opacity;
         }
-        main.wrap.leaving {
+        main.wrap.enter-right {
+            animation: slideInFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        main.wrap.enter-left {
+            animation: slideInFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        main.wrap.leave-left {
             opacity: 0;
-            transform: translate3d(0, 8px, 0) scale(0.992);
+            transform: translate3d(-46px, 0, 0);
+        }
+        main.wrap.leave-right {
+            opacity: 0;
+            transform: translate3d(46px, 0, 0);
         }
         .lang-switch {
             display: inline-flex;
@@ -856,7 +883,7 @@
             <div>
                 <div class="eyebrow">
                     <span class="eyebrow-dot"></span>
-                    <span data-de="Android · Beta v2.3.0 · Offline-first" data-en="Android · Beta v2.3.0 · Offline-first">Android · Beta v2.3.0 · Offline-first</span>
+                    <span data-de="Android · Beta v2.3.2 · Offline-first" data-en="Android · Beta v2.3.2 · Offline-first">Android · Beta v2.3.2 · Offline-first</span>
                 </div>
                 <h1 data-de="Ruhig Vokabeln lernen<span style='color:var(--accent)'>.</span> Ohne Lärm<span style='color:var(--accent)'>.</span>" data-en="Learn vocabulary calmly<span style='color:var(--accent)'>.</span> Zero noise<span style='color:var(--accent)'>.</span>">
                     Ruhig Vokabeln lernen<span style="color:var(--accent)">.</span> Ohne Lärm<span style="color:var(--accent)">.</span>
@@ -865,8 +892,8 @@
                     <span class="logo">voCab<span class="dot">.</span></span> verbindet SM-2 Spaced Repetition, Foto-Scan, QR-Sharing und 34+ Weltsprachen in einem klaren Editorial-Ink-Design – ohne Account und ohne Tracking.
                 </p>
                 <div class="cta-row">
-                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="Beta-APK laden (v2.3.0)" data-en="Get Beta APK (v2.3.0)">
-                        Beta-APK laden (v2.3.0)
+                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="Beta-APK laden (v2.3.2)" data-en="Get Beta APK (v2.3.2)">
+                        Beta-APK laden (v2.3.2)
                     </a>
                     <a class="btn btn-secondary" href="details.html" data-de="Alle Features &amp; Screenshots →" data-en="All features &amp; screenshots →">
                         Alle Features &amp; Screenshots →
@@ -1095,13 +1122,13 @@
             <div class="dl-card">
                 <div>
                     <h2 data-de="<span class='logo'>voCab<span class='dot'>.</span></span> ausprobieren" data-en="Try <span class='logo'>voCab<span class='dot'>.</span></span>"><span class="logo">voCab<span class="dot">.</span></span> ausprobieren</h2>
-                    <p data-de="Aktuelle Android-Beta (v2.3.0, Android 10+, ~90 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 30–35 MB)." data-en="Download the latest Android beta (v2.3.0, Android 10+, ~90 MB universal APK) from GitHub Releases. Google Play Store release coming soon (~30–35 MB).">
-                        Aktuelle Android-Beta (v2.3.0, Android 10+, ~90 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 30–35 MB).
+                    <p data-de="Aktuelle Android-Beta (v2.3.2, Android 10+, ~90 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 30–35 MB)." data-en="Download the latest Android beta (v2.3.2, Android 10+, ~90 MB universal APK) from GitHub Releases. Google Play Store release coming soon (~30–35 MB).">
+                        Aktuelle Android-Beta (v2.3.2, Android 10+, ~90 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 30–35 MB).
                     </p>
                 </div>
                 <div class="cta-row">
-                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="APK auf GitHub laden (v2.3.0)" data-en="Download APK on GitHub (v2.3.0)">
-                        APK auf GitHub laden (v2.3.0)
+                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="APK auf GitHub laden (v2.3.2)" data-en="Download APK on GitHub (v2.3.2)">
+                        APK auf GitHub laden (v2.3.2)
                     </a>
                     <a class="btn btn-secondary" href="https://www.virustotal.com/" target="_blank" rel="noopener" data-de="Bei VirusTotal prüfen ↗" data-en="Verify on VirusTotal ↗">
                         Bei VirusTotal prüfen ↗
@@ -1117,8 +1144,8 @@
                     <div data-de="<strong>Prüfung vor Installation</strong>Da Sideloading noch ohne Play-Protect-Store-Check läuft, findest du hier den offiziellen SHA-256-Hash." data-en="<strong>Verify before installing</strong>While in open beta outside Play Store, verify your download using the official SHA-256 hash below."><strong>Prüfung vor Installation</strong>Da Sideloading noch ohne Play-Protect-Store-Check läuft, findest du hier den offiziellen SHA-256-Hash.</div>
                 </div>
                 <div class="hash-row">
-                    <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.8rem;color:var(--muted);">SHA-256 (v2.3.0):</span>
-                    <code class="hash-code" id="shaHash">004259FB20E7BF83DE9F038F9847F89D2C1FD38E2A864D790B1455F55A2CDA28</code>
+                    <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.8rem;color:var(--muted);">SHA-256 (v2.3.2):</span>
+                    <code class="hash-code" id="shaHash">9088A0AF094E2C6F2E6954B278F530EDB2671A24F8CE1A4CD496B39C967B58C8</code>
                     <button class="hash-btn" id="copyHashBtn" onclick="copySha256()" data-de="Kopieren" data-en="Copy">Kopieren</button>
                 </div>
             </div>
@@ -1139,11 +1166,12 @@
     <!-- App-identical floating frosted-glass bottom NavBar -->
     <div class="app-navbar-wrap">
         <nav class="app-navbar" aria-label="Hauptnavigation">
+            <span class="nav-pill" aria-hidden="true"></span>
             <a href="index.html" class="app-nav-item active" aria-current="page">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
                 <span data-de="Start" data-en="Home">Start</span>
             </a>
-            <a href="details.html" class="app-nav-item" onclick="return navigateSmooth(event, 'details.html')">
+            <a href="details.html" class="app-nav-item" onclick="return navigateSmooth(event, 'details.html', 'forward')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
                 <span data-de="Features" data-en="Features">Features</span>
             </a>
@@ -1489,11 +1517,52 @@
             });
         }
 
-        function navigateSmooth(e, url) {
+        function positionNavPill(targetEl, immediate = false) {
+            const nav = document.querySelector('.app-navbar');
+            const pill = document.querySelector('.nav-pill');
+            if (!nav || !pill || !targetEl) return;
+            if (immediate) pill.style.transition = 'none';
+            pill.style.width = `${targetEl.offsetWidth}px`;
+            pill.style.transform = `translate3d(${targetEl.offsetLeft}px, 0, 0)`;
+            if (immediate) {
+                void pill.offsetWidth;
+                pill.style.transition = '';
+            }
+        }
+
+        function initNavAndSlide() {
+            const main = document.querySelector('main.wrap');
+            const dir = sessionStorage.getItem('voCabNavDir');
+            if (dir === 'back' && main) {
+                main.classList.add('enter-left');
+            } else if (dir === 'forward' && main) {
+                main.classList.add('enter-right');
+            }
+            sessionStorage.removeItem('voCabNavDir');
+            const active = document.querySelector('.app-nav-item.active');
+            positionNavPill(active, true);
+        }
+
+        window.addEventListener('resize', () => positionNavPill(document.querySelector('.app-nav-item.active'), true));
+        window.addEventListener('pageshow', () => {
+            const main = document.querySelector('main.wrap');
+            main?.classList.remove('leave-left', 'leave-right');
+            positionNavPill(document.querySelector('.app-nav-item.active'), true);
+        });
+
+        function navigateSmooth(e, url, dir = 'forward') {
             if (e.metaKey || e.ctrlKey || e.shiftKey) return true;
             e.preventDefault();
-            document.querySelector('main.wrap')?.classList.add('leaving');
-            setTimeout(() => { window.location.href = url; }, 165);
+            const target = e.currentTarget;
+            const prevActive = document.querySelector('.app-nav-item.active');
+            if (prevActive) prevActive.classList.remove('active');
+            if (target) target.classList.add('active');
+            positionNavPill(target, false);
+            sessionStorage.setItem('voCabNavDir', dir);
+            const main = document.querySelector('main.wrap');
+            main?.classList.remove('enter-left', 'enter-right');
+            main?.classList.add(dir === 'forward' ? 'leave-left' : 'leave-right');
+            setTimeout(() => { window.location.href = url; }, 210);
             return false;
         }
 
@@ -1507,8 +1576,10 @@
             document.querySelectorAll('[data-de]').forEach(el => {
                 el.innerHTML = isDe ? el.getAttribute('data-de') : el.getAttribute('data-en');
             });
+            positionNavPill(document.querySelector('.app-nav-item.active'), false);
         }
 
+        initNavAndSlide();
         renderCard();
     </script>
 </body>
