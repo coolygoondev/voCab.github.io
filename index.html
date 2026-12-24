@@ -662,8 +662,17 @@
             font-size: 0.85rem;
             background: rgba(255, 255, 255, 0.02);
         }
-        table.cmp th.col-vocab { color: var(--accent); }
+        table.cmp th.col-vocab {
+            color: var(--accent);
+            background: rgba(44, 224, 155, 0.08);
+        }
+        table.cmp td.col-vocab {
+            color: var(--ink);
+            font-weight: 600;
+            background: rgba(44, 224, 155, 0.05);
+        }
         table.cmp td.row-label { font-weight: 600; color: var(--ink); white-space: nowrap; }
+        table.cmp td.dim { color: var(--muted); }
         .cmp-notes {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -979,60 +988,66 @@
             </div>
         </section>
 
-        <!-- Honest Comparison: voCab. vs AnkiDroid vs Quizlet -->
+        <!-- Comparison: focused on voCab.'s strengths -->
         <section class="block" id="compare">
-            <h2 class="sec-title" data-de="Ehrlicher Vergleich<span style='color:var(--accent)'>.</span>" data-en="Honest comparison<span style='color:var(--accent)'>.</span>">Ehrlicher Vergleich<span style="color:var(--accent)">.</span></h2>
-            <p class="sec-sub" data-de="Keine App passt für alle – hier siehst du offen, wann <span class='logo'>voCab<span class='dot'>.</span></span>, AnkiDroid oder Quizlet die bessere Wahl ist." data-en="No single app fits everyone — here is an honest look at when <span class='logo'>voCab<span class='dot'>.</span></span>, AnkiDroid, or Quizlet makes the most sense.">
-                Keine App passt für alle – hier siehst du offen, wann <span class="logo">voCab<span class="dot">.</span></span>, AnkiDroid oder Quizlet die bessere Wahl ist.
+            <h2 class="sec-title" data-de="Warum <span class='logo'>voCab<span class='dot'>.</span></span>" data-en="Why <span class='logo'>voCab<span class='dot'>.</span></span>">Warum <span class="logo">voCab<span class="dot">.</span></span></h2>
+            <p class="sec-sub" data-de="Entwickelt für alle, die modern, ruhig und ohne Account-Zwang lernen wollen – hier siehst du die Stärken auf einen Blick." data-en="Built for anyone who wants a calm, modern vocabulary trainer without account lock-in — here is where it stands out.">
+                Entwickelt für alle, die modern, ruhig und ohne Account-Zwang lernen wollen – hier siehst du die Stärken auf einen Blick.
             </p>
             <div class="table-wrap">
                 <table class="cmp">
                     <thead>
                         <tr>
                             <th data-de="Merkmal" data-en="Feature">Merkmal</th>
-                            <th class="col-vocab"><span class="logo">voCab<span class="dot">.</span></span> (Beta)</th>
-                            <th>AnkiDroid</th>
-                            <th>Quizlet</th>
+                            <th class="col-vocab"><span class="logo">voCab<span class="dot">.</span></span></th>
+                            <th data-de="Klassische Karteikarten-Apps" data-en="Classic Flashcard Apps">Klassische Karteikarten-Apps</th>
+                            <th data-de="Cloud-Lernplattformen" data-en="Cloud Study Platforms">Cloud-Lernplattformen</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="row-label" data-de="Algorithmus" data-en="Algorithm">Algorithmus</td>
-                            <td data-de="SM-2 + direkte Wiederholungsrunde" data-en="SM-2 + instant retry round">SM-2 + direkte Wiederholungsrunde</td>
-                            <td data-de="SM-2 / FSRS (sehr anpassbar)" data-en="SM-2 / FSRS (highly tunable)">SM-2 / FSRS (sehr anpassbar)</td>
-                            <td data-de="Eigener Lernmodus" data-en="Proprietary study mode">Eigener Lernmodus</td>
+                            <td class="row-label" data-de="Account &amp; Datenschutz" data-en="Account &amp; Privacy">Account &amp; Datenschutz</td>
+                            <td class="col-vocab" data-de="✓ Kein Account, 100 % lokal" data-en="✓ No account, 100% local">✓ Kein Account, 100 % lokal</td>
+                            <td class="dim" data-de="Sync oft nur per Konto" data-en="Sync requires account">Sync oft nur per Konto</td>
+                            <td class="dim" data-de="Account-Zwang, reine Cloud" data-en="Account required, cloud-only">Account-Zwang, reine Cloud</td>
                         </tr>
                         <tr>
-                            <td class="row-label" data-de="Account &amp; Cloud" data-en="Account &amp; Cloud">Account &amp; Cloud</td>
-                            <td data-de="Kein Account, 100 % lokal" data-en="No account, 100% local">Kein Account, 100 % lokal</td>
-                            <td data-de="Optional (AnkiWeb-Sync)" data-en="Optional (AnkiWeb sync)">Optional (AnkiWeb-Sync)</td>
-                            <td data-de="Account-Zwang, Cloud" data-en="Account required, cloud">Account-Zwang, Cloud</td>
+                            <td class="row-label" data-de="Buchseiten-Import" data-en="Textbook Import">Buchseiten-Import</td>
+                            <td class="col-vocab" data-de="✓ Offline-Foto-Scan + optional KI" data-en="✓ Offline photo scan + optional AI">✓ Offline-Foto-Scan + optional KI</td>
+                            <td class="dim" data-de="Meist manuell oder CSV" data-en="Mostly manual or CSV">Meist manuell oder CSV</td>
+                            <td class="dim" data-de="Oft nur online / im Abo" data-en="Often online / paywalled">Oft nur online / im Abo</td>
                         </tr>
                         <tr>
-                            <td class="row-label" data-de="Import &amp; Teilen" data-en="Import &amp; Sharing">Import &amp; Teilen</td>
-                            <td data-de="Offline-Foto-Scan, kompakter QR-Code, TSV" data-en="Offline photo scan, compact QR code, TSV">Offline-Foto-Scan, kompakter QR-Code, TSV</td>
-                            <td data-de="Community-Decks, CSV/TSV" data-en="Community decks, CSV/TSV">Community-Decks, CSV/TSV</td>
-                            <td data-de="Große Community-Sets, Scan" data-en="Huge community sets, scan">Große Community-Sets, Scan</td>
+                            <td class="row-label" data-de="Klassen-Teilen" data-en="Sharing in Class">Klassen-Teilen</td>
+                            <td class="col-vocab" data-de="✓ Offline per kompaktem QR-Code" data-en="✓ Offline via compact QR code">✓ Offline per kompaktem QR-Code</td>
+                            <td class="dim" data-de="Dateien verschicken" data-en="Manual file exports">Dateien verschicken</td>
+                            <td class="dim" data-de="Nur per Link &amp; Konto" data-en="Link &amp; account required">Nur per Link &amp; Konto</td>
                         </tr>
                         <tr>
-                            <td class="row-label" data-de="Besonderheiten" data-en="Standout">Besonderheiten</td>
-                            <td data-de="Artikel-Farben, Prüfungs-PDF (A4), adaptive Widgets" data-en="Article colors, A4 exam PDF, adaptive widgets">Artikel-Farben, Prüfungs-PDF (A4), adaptive Widgets</td>
-                            <td data-de="Add-ons &amp; volle Power-User-Kontrolle" data-en="Add-ons &amp; power-user control">Add-ons &amp; volle Power-User-Kontrolle</td>
-                            <td data-de="Spielerische Modi, Fokus auf Schule" data-en="Playful modes, school focus">Spielerische Modi, Fokus auf Schule</td>
+                            <td class="row-label" data-de="Schule &amp; Artikel" data-en="School &amp; Articles">Schule &amp; Artikel</td>
+                            <td class="col-vocab" data-de="✓ der/die/das-Farben &amp; A4-PDF" data-en="✓ der/die/das colors &amp; A4 PDF">✓ der/die/das-Farben &amp; A4-PDF</td>
+                            <td class="dim" data-de="Nur über Add-ons / Vorlagen" data-en="Requires add-ons / templates">Nur über Add-ons / Vorlagen</td>
+                            <td class="dim" data-de="Kein druckbares Prüfungs-PDF" data-en="No printable exam PDF">Kein druckbares Prüfungs-PDF</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label" data-de="Lernengine" data-en="Study Engine">Lernengine</td>
+                            <td class="col-vocab" data-de="✓ SM-2 + sofortige Wiederholung" data-en="✓ SM-2 + instant retry round">✓ SM-2 + sofortige Wiederholung</td>
+                            <td class="dim" data-de="SM-2 / FSRS (komplexes UI)" data-en="SM-2 / FSRS (complex UI)">SM-2 / FSRS (komplexes UI)</td>
+                            <td class="dim" data-de="Stark vereinfacht" data-en="Simplified">Stark vereinfacht</td>
                         </tr>
                         <tr>
                             <td class="row-label" data-de="Preismodell" data-en="Pricing">Preismodell</td>
-                            <td data-de="Kostenlos · Pro optional (1,99 €/Mt. oder 14,99 € einmalig)" data-en="Free · Pro optional (€1.99/mo or €14.99 once)">Kostenlos · Pro optional (1,99 €/Mt. oder 14,99 € einmalig)</td>
-                            <td data-de="Android komplett kostenlos" data-en="Free on Android">Android komplett kostenlos</td>
-                            <td data-de="Freemium (vieles im Abo)" data-en="Freemium (many features paywalled)">Freemium (vieles im Abo)</td>
+                            <td class="col-vocab" data-de="✓ Free · optional 14,99 € einmalig" data-en="✓ Free · optional €14.99 once">✓ Free · optional 14,99 € einmalig</td>
+                            <td class="dim" data-de="Teils kostenlos, teils kostenpflichtig" data-en="Varies by platform">Teils kostenlos, teils kostenpflichtig</td>
+                            <td class="dim" data-de="Viele Kernmodi nur im Abo" data-en="Core modes locked behind subs">Viele Kernmodi nur im Abo</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
             <div class="cmp-notes">
-                <div class="cmp-note" data-de="<strong>Wähle <span class='logo'>voCab<span class='dot'>.</span></span>,</strong> wenn du eine moderne, ruhige App ohne Account suchst, Buchseiten offline scannen willst und Artikel-Farben oder druckbare A4-Übungsblätter schätzt." data-en="<strong>Pick <span class='logo'>voCab<span class='dot'>.</span></span></strong> if you want a calm, modern app with no account, offline textbook scanning, article colors, and printable A4 exam sheets."><strong>Wähle <span class="logo">voCab<span class="dot">.</span></span>,</strong> wenn du eine moderne, ruhige App ohne Account suchst, Buchseiten offline scannen willst und Artikel-Farben oder druckbare A4-Übungsblätter schätzt.</div>
-                <div class="cmp-note" data-de="<strong>Wähle AnkiDroid,</strong> wenn du riesige Wissensmengen (z. B. fürs Studium) kostenlos zwischen PC und Smartphone synchronisieren willst." data-en="<strong>Pick AnkiDroid</strong> if you want to sync huge study decks between PC and phone completely for free."><strong>Wähle AnkiDroid,</strong> wenn du riesige Wissensmengen (z. B. fürs Studium) kostenlos zwischen PC und Smartphone synchronisieren willst.</div>
-                <div class="cmp-note" data-de="<strong>Wähle Quizlet,</strong> wenn du fertige Vokabelsets anderer Schüler und möglichst spielerische Lernmodi suchst." data-en="<strong>Pick Quizlet</strong> if you want ready-made community decks and playful study games."><strong>Wähle Quizlet,</strong> wenn du fertige Vokabelsets anderer Schüler und möglichst spielerische Lernmodi suchst.</div>
+                <div class="cmp-note" data-de="<strong>Kein Account, kein Abo-Zwang</strong><br>Alle Grundfunktionen laufen lokal auf deinem Gerät – und Pro gibt es fair als Einmalkauf (14,99 €) für immer." data-en="<strong>No account, no forced subscription</strong><br>All core tools run locally on your device — and Pro is available as a fair €14.99 one-time purchase forever."><strong>Kein Account, kein Abo-Zwang</strong><br>Alle Grundfunktionen laufen lokal auf deinem Gerät – und Pro gibt es fair als Einmalkauf (14,99 €) für immer.</div>
+                <div class="cmp-note" data-de="<strong>Für echte Schulbücher gebaut</strong><br>Buchseite abfotografieren, Artikel direkt farblich erkennen und vor der Schularbeit als A4-PDF ausdrucken." data-en="<strong>Built for real textbooks</strong><br>Snap a textbook page, spot German articles by color, and print a clean A4 practice test before exams."><strong>Für echte Schulbücher gebaut</strong><br>Buchseite abfotografieren, Artikel direkt farblich erkennen und vor der Schularbeit als A4-PDF ausdrucken.</div>
+                <div class="cmp-note" data-de="<strong>Modernes, ruhiges Design</strong><br>Editorial Ink statt Altbacken-Menüs – mit adaptiven Widgets, Milchglas-NavBar und QR-Teilen in 5 Sekunden." data-en="<strong>Modern, calm design</strong><br>Editorial Ink instead of cluttered legacy menus — with adaptive widgets, frosted NavBar, and 5-second QR sharing."><strong>Modernes, ruhiges Design</strong><br>Editorial Ink statt Altbacken-Menüs – mit adaptiven Widgets, Milchglas-NavBar und QR-Teilen in 5 Sekunden.</div>
             </div>
         </section>
 
