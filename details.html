@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Alle Features &amp; Screenshots – voCab.</title>
     <meta name="description" content="Alle Funktionen von voCab. im Überblick: SM-2, 6 Testmodi, 34+ Weltsprachen, Offline-Foto-Scan, QR-Sharing, Prüfungs-Simulator (A4-PDF), adaptive Widgets und Datenschutz.">
     <link rel="canonical" href="https://vo-cab.xyz/details.html">
@@ -29,7 +29,7 @@
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
         body {
             margin: 0;
             font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
@@ -38,7 +38,8 @@
             background-size: 22px 22px;
             color: var(--ink);
             line-height: 1.6;
-            overflow-x: hidden;
+            overflow-x: clip;
+            min-height: 100dvh;
         }
         a { color: inherit; text-decoration: none; }
         button { font-family: inherit; }
@@ -75,17 +76,21 @@
         }
         .brand { font-size: 1.55rem; padding: 6px 4px; border-radius: 12px; }
 
-        /* Floating app-identical frosted-glass Bottom NavBar */
+        /* Floating app-identical frosted-glass Bottom NavBar (compositor-locked for mobile) */
         .app-navbar-wrap {
             position: fixed;
-            bottom: 18px;
+            bottom: max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
             left: 0;
             right: 0;
-            z-index: 60;
+            z-index: 90;
             display: flex;
             justify-content: center;
             padding: 0 16px;
             pointer-events: none;
+            transform: translate3d(0, 0, 0);
+            -webkit-transform: translate3d(0, 0, 0);
+            will-change: transform;
+            isolation: isolate;
         }
         .app-navbar {
             pointer-events: auto;
@@ -95,10 +100,12 @@
             gap: 6px;
             padding: 7px;
             border-radius: 999px;
-            background: rgba(23, 26, 35, 0.78);
-            backdrop-filter: blur(22px) saturate(140%);
-            -webkit-backdrop-filter: blur(22px) saturate(140%);
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            background: rgba(23, 26, 35, 0.84);
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.09);
+            transform: translateZ(0);
+            -webkit-transform: translateZ(0);
         }
         .nav-pill {
             position: absolute;
@@ -138,16 +145,15 @@
 
         /* Pure horizontal slide page transition matching app tab switching */
         @keyframes slideInFromRight {
-            from { opacity: 0.2; transform: translate3d(46px, 0, 0); }
+            from { opacity: 0.25; transform: translate3d(44px, 0, 0); }
             to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         @keyframes slideInFromLeft {
-            from { opacity: 0.2; transform: translate3d(-46px, 0, 0); }
+            from { opacity: 0.25; transform: translate3d(-44px, 0, 0); }
             to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         main.wrap {
-            transition: opacity 0.19s ease, transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-            will-change: transform, opacity;
+            transition: opacity 0.18s ease, transform 0.21s cubic-bezier(0.4, 0, 0.2, 1);
         }
         main.wrap.enter-right {
             animation: slideInFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -157,11 +163,17 @@
         }
         main.wrap.leave-left {
             opacity: 0;
-            transform: translate3d(-46px, 0, 0);
+            transform: translate3d(-44px, 0, 0);
         }
         main.wrap.leave-right {
             opacity: 0;
-            transform: translate3d(46px, 0, 0);
+            transform: translate3d(44px, 0, 0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            main.wrap, .nav-pill, .app-nav-item {
+                animation: none !important;
+                transition: none !important;
+            }
         }
 
         .lang-switch {
@@ -528,7 +540,7 @@
         <div class="cta-band">
             <div>
                 <h2 style="font-family:'Outfit',sans-serif;margin:0 0 4px;" data-de="Bereit zum Ausprobieren?" data-en="Ready to try it?">Bereit zum Ausprobieren?</h2>
-                <p style="margin:0;color:var(--muted);" data-de="Beta-APK mit SHA-256-Check &amp; Vergleich zu Anki / Quizlet auf der Startseite." data-en="Beta APK with SHA-256 verification &amp; Anki / Quizlet comparison on the home page.">Beta-APK mit SHA-256-Check &amp; Vergleich zu Anki / Quizlet auf der Startseite.</p>
+                <p style="margin:0;color:var(--muted);" data-de="Beta-APK mit SHA-256-Check &amp; Feature-Vergleich auf der Startseite." data-en="Beta APK with SHA-256 verification &amp; feature comparison on the home page.">Beta-APK mit SHA-256-Check &amp; Feature-Vergleich auf der Startseite.</p>
             </div>
             <a class="btn" href="index.html#download" data-de="Zum Download →" data-en="Go to download →">Zum Download →</a>
         </div>
@@ -574,29 +586,45 @@
             }
         }
 
+        function clearSlideClasses(el) {
+            if (!el) return;
+            el.classList.remove('enter-left', 'enter-right', 'leave-left', 'leave-right');
+        }
+
+        function attachAnimationCleanup(el) {
+            if (!el) return;
+            el.addEventListener('animationend', () => clearSlideClasses(el), { once: true });
+        }
+
         function initNavAndSlide() {
             const main = document.querySelector('main.wrap');
             const dir = sessionStorage.getItem('voCabNavDir');
             if (dir === 'back' && main) {
                 main.classList.add('enter-left');
+                attachAnimationCleanup(main);
             } else if (dir === 'forward' && main) {
                 main.classList.add('enter-right');
+                attachAnimationCleanup(main);
             }
             sessionStorage.removeItem('voCabNavDir');
             const active = document.querySelector('.app-nav-item.active');
             positionNavPill(active, true);
+            document.fonts?.ready?.then(() => {
+                positionNavPill(document.querySelector('.app-nav-item.active'), true);
+            });
         }
 
         window.addEventListener('resize', () => positionNavPill(document.querySelector('.app-nav-item.active'), true));
         window.addEventListener('pageshow', () => {
             const main = document.querySelector('main.wrap');
-            main?.classList.remove('leave-left', 'leave-right');
+            clearSlideClasses(main);
             positionNavPill(document.querySelector('.app-nav-item.active'), true);
         });
 
         function navigateSmooth(e, url, dir = 'back') {
             if (e.metaKey || e.ctrlKey || e.shiftKey) return true;
             e.preventDefault();
+            if (e.currentTarget?.classList.contains('active')) return false;
             const target = e.currentTarget;
             const prevActive = document.querySelector('.app-nav-item.active');
             if (prevActive) prevActive.classList.remove('active');
@@ -604,9 +632,9 @@
             positionNavPill(target, false);
             sessionStorage.setItem('voCabNavDir', dir);
             const main = document.querySelector('main.wrap');
-            main?.classList.remove('enter-left', 'enter-right');
+            clearSlideClasses(main);
             main?.classList.add(dir === 'forward' ? 'leave-left' : 'leave-right');
-            setTimeout(() => { window.location.href = url; }, 210);
+            setTimeout(() => { window.location.href = url; }, 195);
             return false;
         }
 
