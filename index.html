@@ -342,14 +342,53 @@
             font-size: 0.88rem;
         }
 
+        /* Top Scroll-Progress Bar (pure compositor scroll-driven animation) */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            z-index: 95;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            transform-origin: left center;
+            transform: scaleX(0);
+            pointer-events: none;
+            opacity: 0;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            @supports (animation-timeline: scroll()) {
+                @keyframes scrollBarGrow {
+                    from { transform: scaleX(0); }
+                    to { transform: scaleX(1); }
+                }
+                .scroll-progress {
+                    opacity: 1;
+                    animation: scrollBarGrow linear both;
+                    animation-timeline: scroll(root block);
+                }
+            }
+        }
+
         /* App-faithful Swipeable Flashcard Deck */
         .deck-shell {
+            position: relative;
             width: 100%;
             max-width: 360px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
             gap: 14px;
+        }
+        .deck-shell::before {
+            content: "";
+            position: absolute;
+            inset: -44px -38px;
+            background: radial-gradient(circle at 50% 45%, var(--accent-dim), transparent 68%);
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(18px);
+            opacity: 0.9;
         }
         .deck-progress-head {
             display: flex;
@@ -609,40 +648,214 @@
         }
 
         /* Sections */
-        section.block { padding: 54px 0; }
+        section.block { padding: 58px 0; }
         .sec-title {
             font-family: 'Outfit', sans-serif;
-            font-size: clamp(1.7rem, 3.2vw, 2.3rem);
-            letter-spacing: -0.02em;
+            font-size: clamp(1.75rem, 3.4vw, 2.45rem);
+            letter-spacing: -0.025em;
             margin: 0 0 8px 0;
         }
-        .sec-sub { color: var(--muted); margin: 0 0 28px 0; max-width: 620px; }
+        .sec-sub { color: var(--muted); margin: 0 0 24px 0; max-width: 640px; }
 
-        .grid {
+        /* Live Expressive Accent Playground Strip */
+        .accent-strip {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 8px 14px 8px 16px;
+            margin-bottom: 26px;
+        }
+        .accent-strip-label {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        .accent-swatches {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .accent-swatch {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1);
+        }
+        .accent-swatch:hover { transform: scale(1.16) rotate(8deg); }
+        .accent-swatch:active { transform: scale(0.92); }
+        .accent-swatch svg { width: 28px; height: 28px; display: block; }
+        .accent-swatch.active svg {
+            filter: drop-shadow(0 0 8px var(--swatch-glow, rgba(44, 224, 155, 0.55)));
+        }
+        .accent-swatch::after {
+            content: "✓";
+            position: absolute;
+            color: #08130e;
+            font-size: 0.72rem;
+            font-weight: 900;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1);
+        }
+        .accent-swatch.active::after { opacity: 1; transform: scale(1); }
+
+        /* Editorial Bento Feature Grid */
+        .bento-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 14px;
         }
-        .feat {
+        .bento-card {
+            position: relative;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 20px;
+            border-radius: 26px;
+            padding: 24px;
             overflow: hidden;
-        }
-        .feat-head {
             display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 8px;
+            gap: 16px;
+            transition: transform 0.26s var(--ease-spring), border-color 0.24s ease;
         }
-        .feat h3 {
+        .bento-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--accent-dim), transparent 65%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+        .bento-card:hover::before { opacity: 1; }
+        .bento-card.span-2 { grid-column: span 2; }
+        .bento-card.bento-pro {
+            background: linear-gradient(155deg, rgba(245, 183, 49, 0.11), var(--surface) 58%);
+            border-color: var(--gold-border);
+        }
+        .bento-card.bento-pro::before {
+            background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 183, 49, 0.16), transparent 65%);
+        }
+        .bento-top {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .shape-badge {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s cubic-bezier(0.22, 1.35, 0.36, 1);
+        }
+        .bento-card:hover .shape-badge { transform: rotate(-7deg) scale(1.06); }
+        .shape-badge svg.shape-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .shape-badge svg.shape-ico {
+            position: relative;
+            z-index: 1;
+            width: 22px;
+            height: 22px;
+            color: var(--accent-on);
+        }
+        .bento-pro .shape-badge svg.shape-ico { color: #1f1600; }
+        .bento-body { position: relative; z-index: 1; }
+        .bento-body h3 {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.08rem;
-            margin: 0;
+            font-size: 1.24rem;
+            letter-spacing: -0.015em;
+            margin: 0 0 6px 0;
         }
-        .feat p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+        .bento-body p { color: var(--muted); font-size: 0.94rem; margin: 0; max-width: 520px; }
+        .bento-visual {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding-top: 4px;
+        }
+        .mini-chip {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--surface-high);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            white-space: nowrap;
+        }
+        .mini-chip.accent { background: var(--accent-dim); border-color: transparent; color: var(--accent); }
+        .mini-chip.gold { background: var(--gold-dim); border-color: var(--gold-border); color: var(--gold); }
+        .mini-chip.der { background: rgba(96, 165, 250, 0.16); border-color: transparent; color: var(--der); }
+        .mini-chip.die { background: rgba(244, 114, 182, 0.16); border-color: transparent; color: var(--die); }
+        .mini-chip.das { background: rgba(52, 211, 153, 0.16); border-color: transparent; color: var(--das); }
+        .sm2-ladder {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-left: auto;
+        }
+        .sm2-ladder span {
+            padding: 4px 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--ink);
+        }
+        .sm2-ladder span.done {
+            background: var(--accent-dim);
+            color: var(--accent);
+            border-color: transparent;
+        }
+        .flow-steps {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .flow-arrow { color: var(--accent); font-weight: 800; font-size: 0.9rem; }
+        .qr-mini {
+            width: 58px;
+            height: 58px;
+            padding: 6px;
+            border-radius: 12px;
+            background: #ffffff;
+            flex-shrink: 0;
+        }
         .pro-chip {
             font-family: 'Outfit', sans-serif;
             font-size: 0.7rem;
@@ -653,6 +866,33 @@
             color: var(--gold);
             border: 1px solid var(--gold-border);
             white-space: nowrap;
+        }
+
+        /* Pricing Billing Toggle */
+        .bill-toggle {
+            display: inline-flex;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--gold-border);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+            margin: 12px 0 6px;
+        }
+        .bill-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .bill-btn.active {
+            background: var(--gold);
+            color: #1f1600;
         }
 
         /* Pricing */
@@ -699,7 +939,10 @@
 
         /* Download Banner */
         .dl-card {
-            background: var(--surface);
+            position: relative;
+            background:
+                radial-gradient(420px circle at 100% 0%, var(--accent-dim), transparent 62%),
+                var(--surface);
             border: 1px solid var(--border);
             border-radius: 28px;
             padding: 34px;
@@ -857,23 +1100,73 @@
         }
         .foot-links a:hover { color: var(--accent); background: rgba(44, 224, 155, 0.08); }
 
+        /* Scroll-driven entry animations (compositor-only transform + opacity) */
+        @keyframes revealUp {
+            from { opacity: 0.08; transform: translate3d(0, 32px, 0) scale(0.975); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @keyframes revealLeft {
+            from { opacity: 0.08; transform: translate3d(-34px, 14px, 0) scale(0.975); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @keyframes revealRight {
+            from { opacity: 0.08; transform: translate3d(34px, 14px, 0) scale(0.975); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            @supports ((animation-timeline: view()) and (animation-range: entry)) {
+                .reveal-up {
+                    animation: revealUp linear both;
+                    animation-timeline: view(block);
+                    animation-range: entry 0% entry 40%;
+                }
+                .reveal-left {
+                    animation: revealLeft linear both;
+                    animation-timeline: view(block);
+                    animation-range: entry 0% entry 42%;
+                }
+                .reveal-right {
+                    animation: revealRight linear both;
+                    animation-timeline: view(block);
+                    animation-range: entry 0% entry 42%;
+                }
+            }
+        }
+        /* Fallback class toggled ONLY by IntersectionObserver when view() is unsupported */
+        .reveal-pending {
+            opacity: 0;
+            transform: translate3d(0, 26px, 0) scale(0.975);
+            transition: opacity 0.52s ease, transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-pending.reveal-left { transform: translate3d(-28px, 12px, 0) scale(0.975); }
+        .reveal-pending.reveal-right { transform: translate3d(28px, 12px, 0) scale(0.975); }
+        .reveal-pending.in-view {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
         .hidden { display: none !important; }
 
         @media (max-width: 860px) {
             .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 36px; }
-            .grid { grid-template-columns: 1fr 1fr; }
+            .bento-grid { grid-template-columns: 1fr 1fr; }
+            .bento-card.span-2 { grid-column: span 2; }
             .pricing-grid { grid-template-columns: 1fr; }
             .cmp-notes, .sec-points { grid-template-columns: 1fr; }
+            .sm2-ladder { margin-left: 0; }
         }
         @media (max-width: 560px) {
-            .grid { grid-template-columns: 1fr; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-card.span-2 { grid-column: span 1; }
             .dl-card { padding: 24px; }
             .btn-nav-dl { display: none; }
             .tab-link { padding: 6px 10px; font-size: 0.8rem; }
+            .accent-strip { border-radius: 22px; }
         }
     </style>
 </head>
 <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="edge-glow" id="edgeGlow"></div>
 
     <header>
@@ -984,59 +1277,183 @@
 
         <!-- Features -->
         <section class="block" id="features">
-            <h2 class="sec-title" data-de="Alles, was beim Lernen zählt<span style='color:var(--accent)'>.</span>" data-en="Everything that matters<span style='color:var(--accent)'>.</span>">Alles, was beim Lernen zählt<span style="color:var(--accent)">.</span></h2>
-            <p class="sec-sub" data-de="Kein überladenes Gamification-Chaos – nur schnelle, durchdachte Werkzeuge für Schule, Studium und Alltag." data-en="No noisy gamification clutter — just fast, thoughtful tools for school, university, and everyday study.">
+            <h2 class="sec-title reveal-up" data-de="Alles, was beim Lernen zählt<span style='color:var(--accent)'>.</span>" data-en="Everything that matters<span style='color:var(--accent)'>.</span>">Alles, was beim Lernen zählt<span style="color:var(--accent)">.</span></h2>
+            <p class="sec-sub reveal-up" data-de="Kein überladenes Gamification-Chaos – nur schnelle, durchdachte Werkzeuge für Schule, Studium und Alltag." data-en="No noisy gamification clutter — just fast, thoughtful tools for school, university, and everyday study.">
                 Kein überladenes Gamification-Chaos – nur schnelle, durchdachte Werkzeuge für Schule, Studium und Alltag.
             </p>
-            <div class="grid">
-                <div class="feat">
-                    <div class="feat-head">
+
+            <!-- Live Expressive Accent Playground -->
+            <div class="accent-strip reveal-up" role="group" aria-label="Farb-Akzent testen">
+                <span class="accent-strip-label" data-de="Probier deinen Look:" data-en="Try your accent:">Probier deinen Look:</span>
+                <div class="accent-swatches">
+                    <button class="accent-swatch active" type="button" data-accent="#2ce09b" data-dim="rgba(44,224,155,0.14)" data-on="#042b1c" style="--swatch-glow:rgba(44,224,155,0.6)" aria-label="Mint" onclick="applyWebAccent(this)">
+                        <svg viewBox="0 0 32 32"><path fill="#2ce09b" d="M16 2c2.2 0 3.3 2.3 5.2 3.1 2 .8 4.4-.1 5.9 1.4 1.5 1.5.6 3.9 1.4 5.9.8 1.9 3.1 3 3.1 5.2 0 2.2-2.3 3.3-3.1 5.2-.8 2 .1 4.4-1.4 5.9-1.5 1.5-3.9.6-5.9 1.4-1.9.8-3 3.1-5.2 3.1-2.2 0-3.3-2.3-5.2-3.1-2-.8-4.4.1-5.9-1.4-1.5-1.5-.6-3.9-1.4-5.9C2.3 19.3 0 18.2 0 16c0-2.2 2.3-3.3 3.1-5.2.8-2-.1-4.4 1.4-5.9 1.5-1.5 3.9-.6 5.9-1.4C12.7 4.3 13.8 2 16 2z"/></svg>
+                    </button>
+                    <button class="accent-swatch" type="button" data-accent="#fbbf24" data-dim="rgba(251,191,36,0.15)" data-on="#291800" style="--swatch-glow:rgba(251,191,36,0.6)" aria-label="Amber" onclick="applyWebAccent(this)">
+                        <svg viewBox="0 0 32 32"><path fill="#fbbf24" d="M16 1l4.1 4.2 5.9-.3 1.2 5.8 5.1 3-2.5 5.3 1.2 5.8-5.9.3L22 30l-6-2.8L10 30l-3.1-4.9-5.9-.3 1.2-5.8L-.3 13.7l5.1-3L6 4.9l5.9.3z"/></svg>
+                    </button>
+                    <button class="accent-swatch" type="button" data-accent="#fb7185" data-dim="rgba(251,113,133,0.15)" data-on="#2c0510" style="--swatch-glow:rgba(251,113,133,0.6)" aria-label="Coral" onclick="applyWebAccent(this)">
+                        <svg viewBox="0 0 32 32"><path fill="#fb7185" d="M10.5 3C13.8 3 15.2 5.2 16 5.2S18.2 3 21.5 3C26.2 3 29 5.8 29 10.5c0 3.3-2.2 4.7-2.2 5.5s2.2 2.2 2.2 5.5C29 26.2 26.2 29 21.5 29c-3.3 0-4.7-2.2-5.5-2.2S13.8 29 10.5 29C5.8 29 3 26.2 3 21.5c0-3.3 2.2-4.7 2.2-5.5S3 13.8 3 10.5C3 5.8 5.8 3 10.5 3z"/></svg>
+                    </button>
+                    <button class="accent-swatch" type="button" data-accent="#22d3ee" data-dim="rgba(34,211,238,0.15)" data-on="#04222b" style="--swatch-glow:rgba(34,211,238,0.6)" aria-label="Cyan" onclick="applyWebAccent(this)">
+                        <svg viewBox="0 0 32 32"><path fill="#22d3ee" d="M16 1.5l11.8 6.8a3.2 3.2 0 0 1 1.6 2.8v9.8a3.2 3.2 0 0 1-1.6 2.8L16 30.5 4.2 23.7a3.2 3.2 0 0 1-1.6-2.8v-9.8a3.2 3.2 0 0 1 1.6-2.8z"/></svg>
+                    </button>
+                    <button class="accent-swatch" type="button" data-accent="#818cf8" data-dim="rgba(129,140,248,0.16)" data-on="#111235" style="--swatch-glow:rgba(129,140,248,0.6)" aria-label="Indigo" onclick="applyWebAccent(this)">
+                        <svg viewBox="0 0 32 32"><path fill="#818cf8" d="M16 2c7.7 0 14 6.3 14 14s-6.3 14-14 14S2 23.7 2 16 8.3 2 16 2z" opacity="0.22"/><path fill="#818cf8" d="M16 2l9.5 6.9a3.5 3.5 0 0 1 1.3 3.9l-3.6 11.2a3.5 3.5 0 0 1-3.3 2.4H12.1a3.5 3.5 0 0 1-3.3-2.4L5.2 12.8a3.5 3.5 0 0 1 1.3-3.9z"/></svg>
+                    </button>
+                    <button class="accent-swatch" type="button" data-accent="#ff5a36" data-dim="rgba(255,90,54,0.16)" data-on="#290900" style="--swatch-glow:rgba(255,90,54,0.6)" aria-label="Vermilion" onclick="applyWebAccent(this)">
+                        <svg viewBox="0 0 32 32"><path fill="#ff5a36" d="M16 2.5a3.4 3.4 0 0 1 2.4 1l10.1 10.1a3.4 3.4 0 0 1 0 4.8L18.4 28.5a3.4 3.4 0 0 1-4.8 0L3.5 18.4a3.4 3.4 0 0 1 0-4.8L13.6 3.5a3.4 3.4 0 0 1 2.4-1z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Card 1: Span 2 -->
+                <article class="bento-card span-2 reveal-left">
+                    <div class="bento-top">
+                        <div class="shape-badge">
+                            <svg class="shape-bg" viewBox="0 0 48 48"><path fill="var(--accent)" d="M24 2c3.3 0 5 3.4 7.8 4.6 3 1.2 6.6-.2 8.8 2.1 2.2 2.2.9 5.8 2.1 8.8C44 20.3 47 22 47 25.3c0 3.3-3.4 5-4.6 7.8-1.2 3 .2 6.6-2.1 8.8-2.2 2.2-5.8.9-8.8 2.1C28.7 45.2 27 48 23.7 48c-3.3 0-5-3.4-7.8-4.6-3-1.2-6.6.2-8.8-2.1-2.2-2.2-.9-5.8-2.1-8.8C3.8 29.7 1 28 1 24.7c0-3.3 3.4-5 4.6-7.8 1.2-3-.2-6.6 2.1-8.8 2.2-2.2 5.8-.9 8.8-2.1C19.3 4.8 21 2 24 2z"/></svg>
+                            <svg class="shape-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                        </div>
+                    </div>
+                    <div class="bento-body">
                         <h3 data-de="SM-2 &amp; Artikel-Farbcodes" data-en="SM-2 &amp; Article Colors">SM-2 &amp; Artikel-Farbcodes</h3>
+                        <p data-de="Wiederholt Wörter genau zum richtigen Zeitpunkt – bevor du sie vergisst. Mit klaren Farbcodes für der / die / das." data-en="Schedules every word right before you forget it, with clear color codes for der / die / das.">Wiederholt Wörter genau zum richtigen Zeitpunkt – bevor du sie vergisst. Mit klaren Farbcodes für der / die / das.</p>
                     </div>
-                    <p data-de="Wiederholt Wörter genau zum richtigen Zeitpunkt. Klare Farbcodes für der / die / das." data-en="Schedules every word right before you forget it, with clear color codes for der / die / das.">Wiederholt Wörter genau zum richtigen Zeitpunkt. Klare Farbcodes für der / die / das.</p>
-                </div>
-                <div class="feat">
-                    <div class="feat-head">
+                    <div class="bento-visual">
+                        <span class="mini-chip der">der Erfolg</span>
+                        <span class="mini-chip die">die Fügung</span>
+                        <span class="mini-chip das">das Abenteuer</span>
+                        <div class="sm2-ladder" aria-label="SM-2 Intervalle">
+                            <span class="done">1T</span>→<span class="done">3T</span>→<span class="done">7T</span>→<span>21T</span>→<span>∞</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Span 1 -->
+                <article class="bento-card reveal-right">
+                    <div class="bento-top">
+                        <div class="shape-badge">
+                            <svg class="shape-bg" viewBox="0 0 48 48"><path fill="var(--accent)" d="M15.8 4.5C20.7 4.5 22.8 7.8 24 7.8s3.3-3.3 8.2-3.3c7.1 0 11.3 4.2 11.3 11.3 0 4.9-3.3 7-3.3 8.2s3.3 3.3 3.3 8.2c0 7.1-4.2 11.3-11.3 11.3-4.9 0-7-3.3-8.2-3.3s-3.3 3.3-8.2 3.3C8.7 43.5 4.5 39.3 4.5 32.2c0-4.9 3.3-7 3.3-8.2s-3.3-3.3-3.3-8.2c0-7.1 4.2-11.3 11.3-11.3z"/></svg>
+                            <svg class="shape-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+                        </div>
+                    </div>
+                    <div class="bento-body">
                         <h3 data-de="6 Testmodi" data-en="6 Study Modes">6 Testmodi</h3>
+                        <p data-de="Abwechslung statt Stumpf-Auswendiglernen – inkl. Tippfehler-Toleranz &amp; Audio." data-en="Variety over rote drilling — incl. typo tolerance &amp; audio.">Abwechslung statt Stumpf-Auswendiglernen – inkl. Tippfehler-Toleranz &amp; Audio.</p>
                     </div>
-                    <p data-de="Karten, Auswahl, Schreiben &amp; Lückentext – plus Audio-Hörmodus &amp; Sätze schreiben." data-en="Flashcards, multiple choice, typing &amp; cloze — plus audio listening &amp; sentence writing.">Karten, Auswahl, Schreiben &amp; Lückentext – plus Audio-Hörmodus &amp; Sätze schreiben.</p>
-                </div>
-                <div class="feat">
-                    <div class="feat-head">
+                    <div class="bento-visual">
+                        <span class="mini-chip accent" data-de="Karten" data-en="Cards">Karten</span>
+                        <span class="mini-chip" data-de="Auswahl" data-en="Choice">Auswahl</span>
+                        <span class="mini-chip" data-de="Schreiben" data-en="Type">Schreiben</span>
+                        <span class="mini-chip" data-de="Lücke" data-en="Cloze">Lücke</span>
+                        <span class="mini-chip gold" data-de="Audio" data-en="Audio">Audio</span>
+                        <span class="mini-chip gold" data-de="Sätze" data-en="Sentences">Sätze</span>
+                    </div>
+                </article>
+
+                <!-- Card 3: Span 1 -->
+                <article class="bento-card reveal-left">
+                    <div class="bento-top">
+                        <div class="shape-badge">
+                            <svg class="shape-bg" viewBox="0 0 48 48"><path fill="var(--accent)" d="M24 2l17.7 10.2a4.8 4.8 0 0 1 2.4 4.2v15.2a4.8 4.8 0 0 1-2.4 4.2L24 46 6.3 35.8a4.8 4.8 0 0 1-2.4-4.2V16.4a4.8 4.8 0 0 1 2.4-4.2z"/></svg>
+                            <svg class="shape-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                        </div>
+                    </div>
+                    <div class="bento-body">
                         <h3 data-de="34+ Weltsprachen" data-en="34+ World Languages">34+ Weltsprachen</h3>
+                        <p data-de="Jedes Sprachpaar frei wählbar – bis hin zu eigenen ISO-Codes &amp; TTS-Aussprache." data-en="Pick any language pair freely — incl. custom ISO codes &amp; TTS speech.">Jedes Sprachpaar frei wählbar – bis hin zu eigenen ISO-Codes &amp; TTS-Aussprache.</p>
                     </div>
-                    <p data-de="Von Englisch, Französisch &amp; Latein bis Japanisch, Arabisch &amp; eigenen ISO-Sprachcodes." data-en="From English, French &amp; Latin to Japanese, Arabic &amp; custom ISO language codes.">Von Englisch, Französisch &amp; Latein bis Japanisch, Arabisch &amp; eigenen ISO-Sprachcodes.</p>
-                </div>
-                <div class="feat">
-                    <div class="feat-head">
+                    <div class="bento-visual">
+                        <span class="mini-chip accent">DE ⇄ EN</span>
+                        <span class="mini-chip">DE ⇄ FR</span>
+                        <span class="mini-chip">DE ⇄ ES</span>
+                        <span class="mini-chip">DE ⇄ JP</span>
+                        <span class="mini-chip">DE ⇄ LA</span>
+                    </div>
+                </article>
+
+                <!-- Card 4: Span 2 -->
+                <article class="bento-card span-2 reveal-right">
+                    <div class="bento-top">
+                        <div class="shape-badge">
+                            <svg class="shape-bg" viewBox="0 0 48 48"><path fill="var(--accent)" d="M24 1.5l6.2 6.3 8.8-.5 1.8 8.7 7.6 4.5-3.7 8 1.8 8.7-8.8.5L33 45l-9-4.2L15 45l-4.7-7.3-8.8-.5 1.8-8.7-3.7-8 7.6-4.5L9 7.3l8.8.5z"/></svg>
+                            <svg class="shape-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2"/><rect x="7" y="9" width="10" height="6" rx="1.5"/></svg>
+                        </div>
+                    </div>
+                    <div class="bento-body">
                         <h3 data-de="Foto-Scan, Teilen &amp; KI-Text" data-en="Photo Scan, Share &amp; AI Text">Foto-Scan, Teilen &amp; KI-Text</h3>
+                        <p data-de="Buchseiten lokal per ML Kit scannen, Text direkt aus Apps an voCab. teilen oder per BYOK-Gemini Wörter &amp; frische Beispielsätze extrahieren." data-en="Scan textbook pages locally with ML Kit, share text from any app to voCab., or use BYOK Gemini to extract words &amp; fresh example sentences.">Buchseiten lokal per ML Kit scannen, Text direkt aus Apps an voCab. teilen oder per BYOK-Gemini Wörter &amp; frische Beispielsätze extrahieren.</p>
                     </div>
-                    <p data-de="Buchseiten lokal per ML Kit scannen, Text direkt aus Apps an voCab. teilen oder per BYOK-Gemini Wörter &amp; frische Beispielsätze extrahieren." data-en="Scan textbook pages locally with ML Kit, share text from any app to voCab., or use BYOK Gemini to extract words &amp; fresh example sentences.">Buchseiten lokal per ML Kit scannen, Text direkt aus Apps an voCab. teilen oder per BYOK-Gemini Wörter &amp; frische Beispielsätze extrahieren.</p>
-                </div>
-                <div class="feat">
-                    <div class="feat-head">
+                    <div class="bento-visual flow-steps">
+                        <span class="mini-chip" data-de="📸 Buchseite / Teilen" data-en="📸 Page / Share">📸 Buchseite / Teilen</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="mini-chip accent" data-de="ML Kit Offline / Gemini BYOK" data-en="ML Kit Offline / Gemini BYOK">ML Kit Offline / Gemini BYOK</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="mini-chip" data-de="✓ Karten + frische Sätze" data-en="✓ Cards + fresh sentences">✓ Karten + frische Sätze</span>
+                    </div>
+                </article>
+
+                <!-- Card 5: Span 1 -->
+                <article class="bento-card reveal-left">
+                    <div class="bento-top">
+                        <div class="shape-badge">
+                            <svg class="shape-bg" viewBox="0 0 48 48"><path fill="var(--accent)" d="M24 3a5 5 0 0 1 3.6 1.5l15.9 15.9a5 5 0 0 1 0 7.2L27.6 43.5a5 5 0 0 1-7.2 0L4.5 27.6a5 5 0 0 1 0-7.2L20.4 4.5A5 5 0 0 1 24 3z"/></svg>
+                            <svg class="shape-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h3"/></svg>
+                        </div>
+                    </div>
+                    <div class="bento-body">
                         <h3 data-de="QR-Teilen &amp; Export" data-en="QR Sharing &amp; Export">QR-Teilen &amp; Export</h3>
+                        <p data-de="Ganze Packs offline per QR-Code teilen oder als JSON &amp; TSV/CSV-Export sichern." data-en="Share whole packs offline via QR code or export as JSON &amp; TSV/CSV.">Ganze Packs offline per QR-Code teilen oder als JSON &amp; TSV/CSV-Export sichern.</p>
                     </div>
-                    <p data-de="Ganze Packs offline per QR-Code teilen oder als JSON &amp; TSV/CSV-Export sichern." data-en="Share whole packs offline via QR code or export as JSON &amp; TSV/CSV.">Ganze Packs offline per QR-Code teilen oder als JSON &amp; TSV/CSV-Export sichern.</p>
-                </div>
-                <div class="feat">
-                    <div class="feat-head">
-                        <h3 data-de="Prüfungs-Simulator &amp; PDF" data-en="Exam Simulator &amp; PDF">Prüfungs-Simulator &amp; PDF</h3>
+                    <div class="bento-visual" style="flex-wrap:nowrap;">
+                        <svg class="qr-mini" viewBox="0 0 29 29" aria-hidden="true">
+                            <rect x="0" y="0" width="9" height="9" rx="1.5" fill="#0f1117"/><rect x="2" y="2" width="5" height="5" fill="#fff"/><rect x="3" y="3" width="3" height="3" fill="#0f1117"/>
+                            <rect x="20" y="0" width="9" height="9" rx="1.5" fill="#0f1117"/><rect x="22" y="2" width="5" height="5" fill="#fff"/><rect x="23" y="3" width="3" height="3" fill="#0f1117"/>
+                            <rect x="0" y="20" width="9" height="9" rx="1.5" fill="#0f1117"/><rect x="2" y="22" width="5" height="5" fill="#fff"/><rect x="3" y="23" width="3" height="3" fill="#0f1117"/>
+                            <rect x="11" y="2" width="3" height="3" fill="#0f1117"/><rect x="15" y="4" width="3" height="3" fill="#0f1117"/>
+                            <rect x="11" y="11" width="7" height="7" rx="1.5" fill="#2ce09b"/><rect x="13" y="13" width="3" height="3" fill="#0f1117"/>
+                            <rect x="2" y="12" width="4" height="3" fill="#0f1117"/><rect x="21" y="13" width="6" height="3" fill="#0f1117"/>
+                            <rect x="12" y="21" width="4" height="4" fill="#0f1117"/><rect x="19" y="20" width="3" height="3" fill="#0f1117"/>
+                            <rect x="23" y="23" width="5" height="5" fill="#0f1117"/>
+                        </svg>
+                        <div style="display:flex;flex-direction:column;gap:5px;">
+                            <span class="mini-chip accent" data-de="1 Kompakt-Code" data-en="1 Compact Code">1 Kompakt-Code</span>
+                            <span class="mini-chip" data-de="JSON · TSV/CSV" data-en="JSON · TSV/CSV">JSON · TSV/CSV</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6: Span 2 Pro -->
+                <article class="bento-card span-2 bento-pro reveal-right">
+                    <div class="bento-top">
+                        <div class="shape-badge">
+                            <svg class="shape-bg" viewBox="0 0 48 48"><path fill="var(--gold)" d="M24 2l6.2 5.4 8.2-1.4 2.8 7.8 7.2 4.1-1.4 8.2 3.8 7.4-6.2 5.4-1.4 8.2-8.2-1.4L24 47l-7.2-4.1-8.2 1.4-1.4-8.2-6.2-5.4 3.8-7.4-1.4-8.2 7.2-4.1 2.8-7.8 8.2 1.4z"/></svg>
+                            <svg class="shape-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
+                        </div>
                         <span class="pro-chip">PRO</span>
                     </div>
-                    <p data-de="Probe-Schularbeit mit Note (1–5), druckbarem A4-Arbeitsblatt, Lösungsblatt &amp; Fehler-Analyse." data-en="Mock exams with grading, printable A4 worksheets, answer keys &amp; error analytics.">Probe-Schularbeit mit Note (1–5), druckbarem A4-Arbeitsblatt, Lösungsblatt &amp; Fehler-Analyse.</p>
-                </div>
+                    <div class="bento-body">
+                        <h3 data-de="Prüfungs-Simulator &amp; A4-PDF" data-en="Exam Simulator &amp; A4 PDF">Prüfungs-Simulator &amp; A4-PDF</h3>
+                        <p data-de="Probe-Schularbeit mit Note (1–5), druckbarem A4-Arbeitsblatt, getrenntem Lösungsblatt &amp; smarter Fehler-Analyse." data-en="Mock exams with grading (1–5), printable A4 worksheets, separate answer keys &amp; smart error analytics.">Probe-Schularbeit mit Note (1–5), druckbarem A4-Arbeitsblatt, getrenntem Lösungsblatt &amp; smarter Fehler-Analyse.</p>
+                    </div>
+                    <div class="bento-visual">
+                        <span class="mini-chip gold" data-de="Note 1 · 96 %" data-en="Grade A · 96%">Note 1 · 96 %</span>
+                        <span class="mini-chip" data-de="📄 Arbeitsblatt.pdf" data-en="📄 Worksheet.pdf">📄 Arbeitsblatt.pdf</span>
+                        <span class="mini-chip" data-de="✓ Lösungen.pdf" data-en="✓ Solutions.pdf">✓ Lösungen.pdf</span>
+                    </div>
+                </article>
             </div>
         </section>
 
         <!-- Free vs Pro -->
         <section class="block" id="pro">
-            <h2 class="sec-title" data-de="Fair &amp; transparent<span style='color:var(--accent)'>.</span>" data-en="Fair &amp; transparent<span style='color:var(--accent)'>.</span>">Fair &amp; transparent<span style="color:var(--accent)">.</span></h2>
-            <p class="sec-sub" data-de="Alle Grundfunktionen in <span class='logo'>voCab<span class='dot'>.</span></span> bleiben dauerhaft kostenlos – ohne Tracking. Pro ist rein optional." data-en="All core learning tools in <span class='logo'>voCab<span class='dot'>.</span></span> stay free forever — no tracking. Pro is completely optional.">
+            <h2 class="sec-title reveal-up" data-de="Fair &amp; transparent<span style='color:var(--accent)'>.</span>" data-en="Fair &amp; transparent<span style='color:var(--accent)'>.</span>">Fair &amp; transparent<span style="color:var(--accent)">.</span></h2>
+            <p class="sec-sub reveal-up" data-de="Alle Grundfunktionen in <span class='logo'>voCab<span class='dot'>.</span></span> bleiben dauerhaft kostenlos – ohne Tracking. Pro ist rein optional." data-en="All core learning tools in <span class='logo'>voCab<span class='dot'>.</span></span> stay free forever — no tracking. Pro is completely optional.">
                 Alle Grundfunktionen in <span class="logo">voCab<span class="dot">.</span></span> bleiben dauerhaft kostenlos – ohne Tracking. Pro ist rein optional.
             </p>
             <div class="pricing-grid">
-                <div class="price-card">
+                <div class="price-card reveal-left">
                     <div style="font-family:'Outfit',sans-serif;font-weight:700;color:var(--muted);">FREE</div>
                     <div class="price-num">0 €</div>
                     <p style="color:var(--muted);margin:0;font-size:0.92rem;" data-de="Für immer kostenlos · Kein Tracking" data-en="Free forever · No tracking">Für immer kostenlos · Kein Tracking</p>
@@ -1048,13 +1465,17 @@
                         <li data-de="Prüfungs-Countdown &amp; 14-Tage-Heatmap" data-en="Exam countdown &amp; 14-day heatmap">Prüfungs-Countdown &amp; 14-Tage-Heatmap</li>
                     </ul>
                 </div>
-                <div class="price-card pro">
+                <div class="price-card pro reveal-right">
                     <div style="display:flex;justify-content:space-between;align-items:center;">
                         <span class="logo logo-pro" style="font-size:1.15rem;">voCab<span class="dot">.</span><span class="pro-tag">PRO</span></span>
                         <span class="pro-chip" data-de="OPTIONAL" data-en="OPTIONAL">OPTIONAL</span>
                     </div>
-                    <div class="price-num">1,99 € <span style="font-size:1rem;font-weight:500;color:var(--muted);" data-de="/ Monat · oder 14,99 € Lifetime" data-en="/ mo · or €14.99 Lifetime">/ Monat · oder 14,99 € Lifetime</span></div>
-                    <p style="color:var(--muted);margin:0;font-size:0.92rem;" data-de="Einmal zahlen oder monatlich flexibel" data-en="Pay once or stay flexible monthly">Einmal zahlen oder monatlich flexibel</p>
+                    <div class="bill-toggle" role="tablist" aria-label="Zahlungsart">
+                        <button type="button" class="bill-btn active" id="billLifeBtn" onclick="setProBilling('lifetime')" data-de="Einmalig" data-en="One-time">Einmalig</button>
+                        <button type="button" class="bill-btn" id="billMonthBtn" onclick="setProBilling('monthly')" data-de="Monatlich" data-en="Monthly">Monatlich</button>
+                    </div>
+                    <div class="price-num" id="proPriceNum">14,99 € <span style="font-size:1rem;font-weight:500;color:var(--muted);" data-de="einmalig" data-en="once">einmalig</span></div>
+                    <p style="color:var(--muted);margin:0;font-size:0.92rem;" id="proPriceSub" data-de="Einmal zahlen, für immer behalten – kein Abo-Zwang" data-en="Pay once, keep forever — zero subscription lock-in">Einmal zahlen, für immer behalten – kein Abo-Zwang</p>
                     <ul class="price-list">
                         <li data-de="Audio-Hörmodus &amp; Sätze-Testmodus" data-en="Audio listening &amp; sentence writing modes">Audio-Hörmodus &amp; Sätze-Testmodus</li>
                         <li data-de="Unbegrenzte Foto-Scans, KI-Scans &amp; eigene Packs" data-en="Unlimited photo scans, AI scans &amp; custom packs">Unbegrenzte Foto-Scans, KI-Scans &amp; eigene Packs</li>
@@ -1068,11 +1489,11 @@
 
         <!-- Comparison: focused on voCab.'s strengths -->
         <section class="block" id="compare">
-            <h2 class="sec-title" data-de="Warum <span class='logo'>voCab<span class='dot'>.</span></span>" data-en="Why <span class='logo'>voCab<span class='dot'>.</span></span>">Warum <span class="logo">voCab<span class="dot">.</span></span></h2>
-            <p class="sec-sub" data-de="Entwickelt für alle, die modern, ruhig und ohne Account-Zwang lernen wollen – hier siehst du die Stärken auf einen Blick." data-en="Built for anyone who wants a calm, modern vocabulary trainer without account lock-in — here is where it stands out.">
+            <h2 class="sec-title reveal-up" data-de="Warum <span class='logo'>voCab<span class='dot'>.</span></span>" data-en="Why <span class='logo'>voCab<span class='dot'>.</span></span>">Warum <span class="logo">voCab<span class="dot">.</span></span></h2>
+            <p class="sec-sub reveal-up" data-de="Entwickelt für alle, die modern, ruhig und ohne Account-Zwang lernen wollen – hier siehst du die Stärken auf einen Blick." data-en="Built for anyone who wants a calm, modern vocabulary trainer without account lock-in — here is where it stands out.">
                 Entwickelt für alle, die modern, ruhig und ohne Account-Zwang lernen wollen – hier siehst du die Stärken auf einen Blick.
             </p>
-            <div class="table-wrap">
+            <div class="table-wrap reveal-up">
                 <table class="cmp">
                     <thead>
                         <tr>
@@ -1123,15 +1544,15 @@
                 </table>
             </div>
             <div class="cmp-notes">
-                <div class="cmp-note" data-de="<strong>Kein Account, kein Abo-Zwang</strong><br>Alle Grundfunktionen laufen lokal auf deinem Gerät – und Pro gibt es fair als Einmalkauf (14,99 €) für immer." data-en="<strong>No account, no forced subscription</strong><br>All core tools run locally on your device — and Pro is available as a fair €14.99 one-time purchase forever."><strong>Kein Account, kein Abo-Zwang</strong><br>Alle Grundfunktionen laufen lokal auf deinem Gerät – und Pro gibt es fair als Einmalkauf (14,99 €) für immer.</div>
-                <div class="cmp-note" data-de="<strong>Für echte Schulbücher gebaut</strong><br>Buchseite abfotografieren, Artikel direkt farblich erkennen und vor der Schularbeit als A4-PDF ausdrucken." data-en="<strong>Built for real textbooks</strong><br>Snap a textbook page, spot German articles by color, and print a clean A4 practice test before exams."><strong>Für echte Schulbücher gebaut</strong><br>Buchseite abfotografieren, Artikel direkt farblich erkennen und vor der Schularbeit als A4-PDF ausdrucken.</div>
-                <div class="cmp-note" data-de="<strong>Modernes, ruhiges Design</strong><br>Editorial Ink statt Altbacken-Menüs – mit adaptiven Widgets, Milchglas-NavBar und QR-Teilen in 5 Sekunden." data-en="<strong>Modern, calm design</strong><br>Editorial Ink instead of cluttered legacy menus — with adaptive widgets, frosted NavBar, and 5-second QR sharing."><strong>Modernes, ruhiges Design</strong><br>Editorial Ink statt Altbacken-Menüs – mit adaptiven Widgets, Milchglas-NavBar und QR-Teilen in 5 Sekunden.</div>
+                <div class="cmp-note reveal-left" data-de="<strong>Kein Account, kein Abo-Zwang</strong><br>Alle Grundfunktionen laufen lokal auf deinem Gerät – und Pro gibt es fair als Einmalkauf (14,99 €) für immer." data-en="<strong>No account, no forced subscription</strong><br>All core tools run locally on your device — and Pro is available as a fair €14.99 one-time purchase forever."><strong>Kein Account, kein Abo-Zwang</strong><br>Alle Grundfunktionen laufen lokal auf deinem Gerät – und Pro gibt es fair als Einmalkauf (14,99 €) für immer.</div>
+                <div class="cmp-note reveal-up" data-de="<strong>Für echte Schulbücher gebaut</strong><br>Buchseite abfotografieren, Artikel direkt farblich erkennen und vor der Schularbeit als A4-PDF ausdrucken." data-en="<strong>Built for real textbooks</strong><br>Snap a textbook page, spot German articles by color, and print a clean A4 practice test before exams."><strong>Für echte Schulbücher gebaut</strong><br>Buchseite abfotografieren, Artikel direkt farblich erkennen und vor der Schularbeit als A4-PDF ausdrucken.</div>
+                <div class="cmp-note reveal-right" data-de="<strong>Modernes, ruhiges Design</strong><br>Editorial Ink statt Altbacken-Menüs – mit adaptiven Widgets, Milchglas-NavBar und QR-Teilen in 5 Sekunden." data-en="<strong>Modern, calm design</strong><br>Editorial Ink instead of cluttered legacy menus — with adaptive widgets, frosted NavBar, and 5-second QR sharing."><strong>Modernes, ruhiges Design</strong><br>Editorial Ink statt Altbacken-Menüs – mit adaptiven Widgets, Milchglas-NavBar und QR-Teilen in 5 Sekunden.</div>
             </div>
         </section>
 
         <!-- Download & Beta Security -->
         <section class="block" id="download">
-            <div class="dl-card">
+            <div class="dl-card reveal-up">
                 <div>
                     <h2 data-de="<span class='logo'>voCab<span class='dot'>.</span></span> ausprobieren" data-en="Try <span class='logo'>voCab<span class='dot'>.</span></span>"><span class="logo">voCab<span class="dot">.</span></span> ausprobieren</h2>
                     <p data-de="Aktuelle Android-Beta (v2.4.2, Android 10+, ~91 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 30–35 MB)." data-en="Download the latest Android beta (v2.4.2, Android 10+, ~91 MB universal APK) from GitHub Releases. Google Play Store release coming soon (~30–35 MB).">
@@ -1148,7 +1569,7 @@
                 </div>
             </div>
 
-            <div class="sec-box">
+            <div class="sec-box reveal-up">
                 <h3 data-de="Beta-Sicherheit &amp; Transparenz" data-en="Beta security &amp; transparency">Beta-Sicherheit &amp; Transparenz</h3>
                 <div class="sec-points">
                     <div data-de="<strong>Kein Account &amp; kein Tracking</strong>Alle Vokabeln und Fortschritte bleiben zu 100 % lokal auf deinem Gerät (Room &amp; DataStore)." data-en="<strong>No account &amp; no tracking</strong>All vocabulary and progress stay 100% local on your device (Room &amp; DataStore)."><strong>Kein Account &amp; kein Tracking</strong>Alle Vokabeln und Fortschritte bleiben zu 100 % lokal auf deinem Gerät (Room &amp; DataStore).</div>
@@ -1594,6 +2015,91 @@
             return false;
         }
 
+        let proBillingMode = 'lifetime';
+        function setProBilling(mode) {
+            proBillingMode = mode;
+            const isLife = mode === 'lifetime';
+            document.getElementById('billLifeBtn')?.classList.toggle('active', isLife);
+            document.getElementById('billMonthBtn')?.classList.toggle('active', !isLife);
+            const numEl = document.getElementById('proPriceNum');
+            const subEl = document.getElementById('proPriceSub');
+            if (numEl && subEl) {
+                if (isLife) {
+                    numEl.innerHTML = uiLang === 'de'
+                        ? '14,99 € <span style="font-size:1rem;font-weight:500;color:var(--muted);">einmalig</span>'
+                        : '€14.99 <span style="font-size:1rem;font-weight:500;color:var(--muted);">once</span>';
+                    subEl.textContent = uiLang === 'de'
+                        ? 'Einmal zahlen, für immer behalten – kein Abo-Zwang'
+                        : 'Pay once, keep forever — zero subscription lock-in';
+                } else {
+                    numEl.innerHTML = uiLang === 'de'
+                        ? '1,99 € <span style="font-size:1rem;font-weight:500;color:var(--muted);">/ Monat</span>'
+                        : '€1.99 <span style="font-size:1rem;font-weight:500;color:var(--muted);">/ month</span>';
+                    subEl.textContent = uiLang === 'de'
+                        ? 'Jederzeit kündbar direkt über Google Play'
+                        : 'Cancel anytime directly in Google Play';
+                }
+            }
+        }
+
+        function applyWebAccent(btnOrHex, dim, on) {
+            let accent = btnOrHex;
+            if (btnOrHex && typeof btnOrHex !== 'string') {
+                accent = btnOrHex.dataset.accent;
+                dim = btnOrHex.dataset.dim;
+                on = btnOrHex.dataset.on;
+            }
+            if (!accent) return;
+            const root = document.documentElement.style;
+            root.setProperty('--accent', accent);
+            if (dim) root.setProperty('--accent-dim', dim);
+            if (on) root.setProperty('--accent-on', on);
+            document.querySelectorAll('.accent-swatch').forEach(sw => {
+                sw.classList.toggle('active', sw.dataset.accent === accent);
+            });
+            try {
+                sessionStorage.setItem('voCabWebAccent', JSON.stringify({ accent, dim, on }));
+            } catch (_) {}
+        }
+
+        function restoreWebAccent() {
+            try {
+                const raw = sessionStorage.getItem('voCabWebAccent');
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved?.accent) applyWebAccent(saved.accent, saved.dim, saved.on);
+            } catch (_) {}
+        }
+
+        function initBentoSpotlight() {
+            if (!window.matchMedia('(pointer: fine)').matches) return;
+            document.querySelectorAll('.bento-card').forEach(card => {
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                });
+            });
+        }
+
+        function initScrollRevealFallback() {
+            if (CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) return;
+            if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+            const els = Array.from(document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right'));
+            if (!els.length) return;
+            els.forEach(el => el.classList.add('reveal-pending'));
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            els.forEach(el => obs.observe(el));
+            setTimeout(() => els.forEach(el => el.classList.add('in-view')), 2600);
+        }
+
         function setLang(lang) {
             uiLang = lang;
             const isDe = lang === 'de';
@@ -1604,10 +2110,14 @@
             document.querySelectorAll('[data-de]').forEach(el => {
                 el.innerHTML = isDe ? el.getAttribute('data-de') : el.getAttribute('data-en');
             });
+            setProBilling(proBillingMode);
             positionNavPill(document.querySelector('.app-nav-item.active'), false);
         }
 
+        restoreWebAccent();
         initNavAndSlide();
+        initBentoSpotlight();
+        initScrollRevealFallback();
         renderCard();
     </script>
 </body>
