@@ -715,46 +715,50 @@
         }
         .accent-swatch.active::after { opacity: 1; transform: scale(1); }
 
-        /* Editorial Bento Feature Grid */
+        /* Material 3 Expressive Bento Feature Grid */
         .bento-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
+            gap: 10px;
         }
         .bento-card {
             position: relative;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 26px;
-            padding: 24px;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.03), var(--surface) 56%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 30px;
+            padding: 26px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 16px;
-            transition: transform 0.26s var(--ease-spring), border-color 0.24s ease;
+            transition: transform 0.34s cubic-bezier(0.22, 1.32, 0.36, 1), border-color 0.24s ease, box-shadow 0.28s ease;
         }
         .bento-card::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--accent-dim), transparent 65%);
+            background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--accent-dim), transparent 62%);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.28s ease;
         }
         .bento-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-5px) scale(1.006);
+            border-color: rgba(44, 224, 155, 0.28);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
         }
         .bento-card:hover::before { opacity: 1; }
         .bento-card.span-2 { grid-column: span 2; }
         .bento-card.bento-pro {
-            background: linear-gradient(155deg, rgba(245, 183, 49, 0.11), var(--surface) 58%);
+            background: linear-gradient(155deg, rgba(245, 183, 49, 0.14), var(--surface) 58%);
             border-color: var(--gold-border);
         }
+        .bento-card.bento-pro:hover {
+            border-color: rgba(245, 183, 49, 0.58);
+        }
         .bento-card.bento-pro::before {
-            background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 183, 49, 0.16), transparent 65%);
+            background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 183, 49, 0.18), transparent 62%);
         }
         .bento-top {
             position: relative;
@@ -765,16 +769,16 @@
             gap: 12px;
         }
         .shape-badge {
-            width: 48px;
-            height: 48px;
+            width: 52px;
+            height: 52px;
             flex-shrink: 0;
             position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.3s cubic-bezier(0.22, 1.35, 0.36, 1);
+            transition: transform 0.38s cubic-bezier(0.22, 1.48, 0.36, 1);
         }
-        .bento-card:hover .shape-badge { transform: rotate(-7deg) scale(1.06); }
+        .bento-card:hover .shape-badge { transform: rotate(-9deg) scale(1.1); }
         .shape-badge svg.shape-bg {
             position: absolute;
             inset: 0;
@@ -1190,7 +1194,7 @@
             <div>
                 <div class="eyebrow">
                     <span class="eyebrow-dot"></span>
-                    <span data-de="Android · Beta v2.7.1 · Offline-first" data-en="Android · Beta v2.7.1 · Offline-first">Android · Beta v2.7.1 · Offline-first</span>
+                    <span data-de="Android · Beta v2.8.0 · Offline-first" data-en="Android · Beta v2.8.0 · Offline-first">Android · Beta v2.8.0 · Offline-first</span>
                 </div>
                 <h1 data-de="Ruhig Vokabeln lernen<span style='color:var(--accent)'>.</span> Ohne Lärm<span style='color:var(--accent)'>.</span>" data-en="Learn vocabulary calmly<span style='color:var(--accent)'>.</span> Zero noise<span style='color:var(--accent)'>.</span>">
                     Ruhig Vokabeln lernen<span style="color:var(--accent)">.</span> Ohne Lärm<span style="color:var(--accent)">.</span>
@@ -1199,8 +1203,8 @@
                     <span class="logo">voCab<span class="dot">.</span></span> verbindet SM-2 Spaced Repetition, Foto-Scan, QR-Sharing und 34+ Weltsprachen in einem klaren Editorial-Ink-Design – ohne Account und ohne Tracking.
                 </p>
                 <div class="cta-row">
-                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="Beta-APK laden (v2.7.1)" data-en="Get Beta APK (v2.7.1)">
-                        Beta-APK laden (v2.7.1)
+                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="Beta-APK laden (v2.8.0)" data-en="Get Beta APK (v2.8.0)">
+                        Beta-APK laden (v2.8.0)
                     </a>
                     <a class="btn btn-secondary" href="details.html" onclick="return navigateSmooth(event, 'details.html', 'forward')" data-de="Alle Features &amp; Screenshots →" data-en="All features &amp; screenshots →">
                         Alle Features &amp; Screenshots →
@@ -1557,13 +1561,13 @@
             <div class="dl-card reveal-up">
                 <div>
                     <h2 data-de="<span class='logo'>voCab<span class='dot'>.</span></span> ausprobieren" data-en="Try <span class='logo'>voCab<span class='dot'>.</span></span>"><span class="logo">voCab<span class="dot">.</span></span> ausprobieren</h2>
-                    <p data-de="Aktuelle Android-Beta (v2.7.1, Android 10+, ~91 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 32 MB)." data-en="Download the latest Android beta (v2.7.1, Android 10+, ~91 MB universal APK) from GitHub Releases. Google Play Store release coming soon (~32 MB).">
-                        Aktuelle Android-Beta (v2.7.1, Android 10+, ~91 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 32 MB).
+                    <p data-de="Aktuelle Android-Beta (v2.8.0, Android 10+, ~91 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 32 MB)." data-en="Download the latest Android beta (v2.8.0, Android 10+, ~91 MB universal APK) from GitHub Releases. Google Play Store release coming soon (~32 MB).">
+                        Aktuelle Android-Beta (v2.8.0, Android 10+, ~91 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 32 MB).
                     </p>
                 </div>
                 <div class="cta-row">
-                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="APK auf GitHub laden (v2.7.1)" data-en="Download APK on GitHub (v2.7.1)">
-                        APK auf GitHub laden (v2.7.1)
+                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="APK auf GitHub laden (v2.8.0)" data-en="Download APK on GitHub (v2.8.0)">
+                        APK auf GitHub laden (v2.8.0)
                     </a>
                     <a class="btn btn-secondary" href="https://www.virustotal.com/" target="_blank" rel="noopener" data-de="Bei VirusTotal prüfen ↗" data-en="Verify on VirusTotal ↗">
                         Bei VirusTotal prüfen ↗
@@ -1579,8 +1583,8 @@
                     <div data-de="<strong>Prüfung vor Installation</strong>Da Sideloading noch ohne Play-Protect-Store-Check läuft, findest du hier den offiziellen SHA-256-Hash." data-en="<strong>Verify before installing</strong>While in open beta outside Play Store, verify your download using the official SHA-256 hash below."><strong>Prüfung vor Installation</strong>Da Sideloading noch ohne Play-Protect-Store-Check läuft, findest du hier den offiziellen SHA-256-Hash.</div>
                 </div>
                 <div class="hash-row">
-                    <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.8rem;color:var(--muted);">SHA-256 (v2.7.1):</span>
-                    <code class="hash-code" id="shaHash">EBB31028E427579A87DCD55777C2BD7C1E5CD5ACCEAB9CA7EC0D74077C58C0D1</code>
+                    <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.8rem;color:var(--muted);">SHA-256 (v2.8.0):</span>
+                    <code class="hash-code" id="shaHash">BDCB51C95AAC99B8FB78B884B961D6A9A4BDBE982592F075758020D7024E9211</code>
                     <button class="hash-btn" id="copyHashBtn" onclick="copySha256()" data-de="Kopieren" data-en="Copy">Kopieren</button>
                 </div>
             </div>
