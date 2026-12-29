@@ -135,6 +135,9 @@
             <h2>3. Optionaler Gemini KI-Scan (BYOK – eigener API-Key)</h2>
             <p>Wenn du in den Einstellungen oder im Foto-Scan freiwillig deinen <strong>eigenen Google Gemini API-Key</strong> hinterlegst und die KI-Scan-Option bzw. den Beispielsatz-Generator aktiv nutzt, wird das jeweilige Foto bzw. Wort direkt von deinem Gerät an die Google Gemini API (Google LLC) übertragen. Es gelten die Datenschutzbestimmungen von Google. Der Key verbleibt ausschließlich lokal auf deinem Gerät und wird beim JSON-Export nicht mitexportiert.</p>
 
+            <h2>3b. Optionaler Online-Kurz-QR-Code (7 Tage)</h2>
+            <p>Standardmäßig funktioniert das QR-Teilen <strong>100 % offline</strong>. Nur wenn du im QR-Dialog aktiv auf <strong>„Online-QR“</strong> umschaltest, wird die komprimierte Vokabelliste (ohne persönliche Daten oder API-Key) temporär für bis zu 7 Tage bei einem öffentlichen Paste-Dienst (<code>dpaste.com</code>, <code>dpaste.org</code> oder <code>paste.rs</code>) abgelegt, damit ein kurzer, leicht scanbarer QR-Code entsteht. Der Scanner erlaubt ausschließlich HTTPS-Links dieser festen Dienste.</p>
+
             <h2>4. In-App-Käufe (<span class="logo logo-pro">voCab<span class="dot">.</span><span class="pro-tag">PRO</span></span>)</h2>
             <p>Käufe und Abonnements für <span class="logo logo-pro">voCab<span class="dot">.</span><span class="pro-tag">PRO</span></span> werden ausschließlich über <strong>Google Play Billing</strong> (Google Ireland Limited) abgewickelt. Wir erhalten keinen Zugriff auf Zahlungs- oder Kontodaten.</p>
 
@@ -163,6 +166,9 @@
             <h2>3. Optional Gemini AI Scan (BYOK)</h2>
             <p>If you voluntarily enter your <strong>own Google Gemini API key</strong> and actively trigger a Gemini AI scan or example sentence generator, the selected image or word is sent directly from your device to Google's Gemini API under Google's privacy policy. Your API key is stored locally only and excluded from JSON backups.</p>
 
+            <h2>3b. Optional Short Online QR Code (7 days)</h2>
+            <p>By default, QR sharing works <strong>100% offline</strong>. Only when you explicitly switch to <strong>“Online QR”</strong> in the share sheet is the compressed vocabulary list (never personal data or your API key) temporarily stored for up to 7 days on a public paste service (<code>dpaste.com</code>, <code>dpaste.org</code>, or <code>paste.rs</code>) to generate a compact, easy-to-scan code. The scanner strictly allows HTTPS links from those hosts only.</p>
+
             <h2>4. In-App Purchases (<span class="logo logo-pro">voCab<span class="dot">.</span><span class="pro-tag">PRO</span></span>)</h2>
             <p>Purchases and subscriptions for <span class="logo logo-pro">voCab<span class="dot">.</span><span class="pro-tag">PRO</span></span> are processed solely by <strong>Google Play Billing</strong>. We never see or store your payment details.</p>
 
@@ -181,7 +187,7 @@
     </main>
 
     <script>
-        function setLang(lang) {
+        function setLang(lang, save = true) {
             const de = document.getElementById('lang-de');
             const en = document.getElementById('lang-en');
             const btns = document.querySelectorAll('.lang-btn');
@@ -191,7 +197,12 @@
             btns[0].classList.toggle('active', isDe);
             btns[1].classList.toggle('active', !isDe);
             document.documentElement.lang = isDe ? 'de' : 'en';
+            if (save) { try { sessionStorage.setItem('voCabWebLang', lang); } catch (_) {} }
         }
+        try {
+            const saved = sessionStorage.getItem('voCabWebLang');
+            if (saved === 'en' || saved === 'de') setLang(saved, false);
+        } catch (_) {}
     </script>
 </body>
 </html>
