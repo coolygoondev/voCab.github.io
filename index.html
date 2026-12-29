@@ -1160,7 +1160,6 @@
             .bento-card.span-2 { grid-column: span 1; }
             .dl-card { padding: 24px; }
             .btn-nav-dl { display: none; }
-            .tab-link { padding: 6px 10px; font-size: 0.8rem; }
             .accent-strip { border-radius: 22px; }
         }
     </style>
@@ -1188,7 +1187,7 @@
             <div>
                 <div class="eyebrow">
                     <span class="eyebrow-dot"></span>
-                    <span data-de="Android · Beta v2.4.3 · Offline-first" data-en="Android · Beta v2.4.3 · Offline-first">Android · Beta v2.4.3 · Offline-first</span>
+                    <span data-de="Android · Beta v2.5.0 · Offline-first" data-en="Android · Beta v2.5.0 · Offline-first">Android · Beta v2.5.0 · Offline-first</span>
                 </div>
                 <h1 data-de="Ruhig Vokabeln lernen<span style='color:var(--accent)'>.</span> Ohne Lärm<span style='color:var(--accent)'>.</span>" data-en="Learn vocabulary calmly<span style='color:var(--accent)'>.</span> Zero noise<span style='color:var(--accent)'>.</span>">
                     Ruhig Vokabeln lernen<span style="color:var(--accent)">.</span> Ohne Lärm<span style="color:var(--accent)">.</span>
@@ -1197,10 +1196,10 @@
                     <span class="logo">voCab<span class="dot">.</span></span> verbindet SM-2 Spaced Repetition, Foto-Scan, QR-Sharing und 34+ Weltsprachen in einem klaren Editorial-Ink-Design – ohne Account und ohne Tracking.
                 </p>
                 <div class="cta-row">
-                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="Beta-APK laden (v2.4.3)" data-en="Get Beta APK (v2.4.3)">
-                        Beta-APK laden (v2.4.3)
+                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="Beta-APK laden (v2.5.0)" data-en="Get Beta APK (v2.5.0)">
+                        Beta-APK laden (v2.5.0)
                     </a>
-                    <a class="btn btn-secondary" href="details.html" data-de="Alle Features &amp; Screenshots →" data-en="All features &amp; screenshots →">
+                    <a class="btn btn-secondary" href="details.html" onclick="return navigateSmooth(event, 'details.html', 'forward')" data-de="Alle Features &amp; Screenshots →" data-en="All features &amp; screenshots →">
                         Alle Features &amp; Screenshots →
                     </a>
                 </div>
@@ -1404,7 +1403,7 @@
                     </div>
                     <div class="bento-body">
                         <h3 data-de="QR-Teilen &amp; Export" data-en="QR Sharing &amp; Export">QR-Teilen &amp; Export</h3>
-                        <p data-de="Ganze Packs offline per QR-Code teilen oder als JSON &amp; TSV/CSV-Export sichern." data-en="Share whole packs offline via QR code or export as JSON &amp; TSV/CSV.">Ganze Packs offline per QR-Code teilen oder als JSON &amp; TSV/CSV-Export sichern.</p>
+                        <p data-de="Ganze Packs offline oder per Online-Kurz-QR (7 Tage) teilen – oder als JSON &amp; TSV/CSV sichern." data-en="Share whole packs offline or via short online QR (7 days) — or export as JSON &amp; TSV/CSV.">Ganze Packs offline oder per Online-Kurz-QR (7 Tage) teilen – oder als JSON &amp; TSV/CSV sichern.</p>
                     </div>
                     <div class="bento-visual" style="flex-wrap:nowrap;">
                         <svg class="qr-mini" viewBox="0 0 29 29" aria-hidden="true">
@@ -1418,7 +1417,7 @@
                             <rect x="23" y="23" width="5" height="5" fill="#0f1117"/>
                         </svg>
                         <div style="display:flex;flex-direction:column;gap:5px;">
-                            <span class="mini-chip accent" data-de="1 Kompakt-Code" data-en="1 Compact Code">1 Kompakt-Code</span>
+                            <span class="mini-chip accent" data-de="Offline &amp; Online-QR" data-en="Offline &amp; Online QR">Offline &amp; Online-QR</span>
                             <span class="mini-chip" data-de="JSON · TSV/CSV" data-en="JSON · TSV/CSV">JSON · TSV/CSV</span>
                         </div>
                     </div>
@@ -1481,7 +1480,7 @@
                         <li data-de="Unbegrenzte Foto-Scans, KI-Scans &amp; eigene Packs" data-en="Unlimited photo scans, AI scans &amp; custom packs">Unbegrenzte Foto-Scans, KI-Scans &amp; eigene Packs</li>
                         <li data-de="Prüfungs-Simulator &amp; druckbare A4-PDFs" data-en="Exam simulator &amp; printable A4 PDFs">Prüfungs-Simulator &amp; druckbare A4-PDFs</li>
                         <li data-de="Fehler-Analyse &amp; 14-Wochen-Heatmap" data-en="Error analytics &amp; 14-week heatmap">Fehler-Analyse &amp; 14-Wochen-Heatmap</li>
-                        <li data-de="OLED, Sepia, Tafel, Kontrast, 6 App-Icons &amp; Flip-Widget" data-en="OLED, Sepia, Chalkboard, Contrast, 6 icons &amp; Flip widget">OLED, Sepia, Tafel, Kontrast, 6 App-Icons &amp; Flip-Widget</li>
+                        <li data-de="OLED, Sepia, Tafel, Kontrast, 9 App-Icons &amp; Flip-Widget" data-en="OLED, Sepia, Chalkboard, Contrast, 9 icons &amp; Flip widget">OLED, Sepia, Tafel, Kontrast, 9 App-Icons &amp; Flip-Widget</li>
                     </ul>
                 </div>
             </div>
@@ -1555,13 +1554,13 @@
             <div class="dl-card reveal-up">
                 <div>
                     <h2 data-de="<span class='logo'>voCab<span class='dot'>.</span></span> ausprobieren" data-en="Try <span class='logo'>voCab<span class='dot'>.</span></span>"><span class="logo">voCab<span class="dot">.</span></span> ausprobieren</h2>
-                    <p data-de="Aktuelle Android-Beta (v2.4.3, Android 10+, ~91 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 30–35 MB)." data-en="Download the latest Android beta (v2.4.3, Android 10+, ~91 MB universal APK) from GitHub Releases. Google Play Store release coming soon (~30–35 MB).">
-                        Aktuelle Android-Beta (v2.4.3, Android 10+, ~91 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 30–35 MB).
+                    <p data-de="Aktuelle Android-Beta (v2.5.0, Android 10+, ~91 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 32 MB)." data-en="Download the latest Android beta (v2.5.0, Android 10+, ~91 MB universal APK) from GitHub Releases. Google Play Store release coming soon (~32 MB).">
+                        Aktuelle Android-Beta (v2.5.0, Android 10+, ~91 MB Universal-APK) direkt über GitHub Releases laden. Google-Play-Store-Veröffentlichung folgt bald (dort nur ca. 32 MB).
                     </p>
                 </div>
                 <div class="cta-row">
-                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="APK auf GitHub laden (v2.4.3)" data-en="Download APK on GitHub (v2.4.3)">
-                        APK auf GitHub laden (v2.4.3)
+                    <a class="btn btn-primary" href="https://github.com/coolygoondev/voCab.github.io/releases" target="_blank" rel="noopener" data-de="APK auf GitHub laden (v2.5.0)" data-en="Download APK on GitHub (v2.5.0)">
+                        APK auf GitHub laden (v2.5.0)
                     </a>
                     <a class="btn btn-secondary" href="https://www.virustotal.com/" target="_blank" rel="noopener" data-de="Bei VirusTotal prüfen ↗" data-en="Verify on VirusTotal ↗">
                         Bei VirusTotal prüfen ↗
@@ -1577,8 +1576,8 @@
                     <div data-de="<strong>Prüfung vor Installation</strong>Da Sideloading noch ohne Play-Protect-Store-Check läuft, findest du hier den offiziellen SHA-256-Hash." data-en="<strong>Verify before installing</strong>While in open beta outside Play Store, verify your download using the official SHA-256 hash below."><strong>Prüfung vor Installation</strong>Da Sideloading noch ohne Play-Protect-Store-Check läuft, findest du hier den offiziellen SHA-256-Hash.</div>
                 </div>
                 <div class="hash-row">
-                    <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.8rem;color:var(--muted);">SHA-256 (v2.4.3):</span>
-                    <code class="hash-code" id="shaHash">A502D487E6DC8FD5C306333EED7DC77C9A00FE3884A730B909187F27D4E91303</code>
+                    <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.8rem;color:var(--muted);">SHA-256 (v2.5.0):</span>
+                    <code class="hash-code" id="shaHash">964844C4D51C622835559F5CF37C077C163DBB63B237F9FF87E4DB32BC8E9BB3</code>
                     <button class="hash-btn" id="copyHashBtn" onclick="copySha256()" data-de="Kopieren" data-en="Copy">Kopieren</button>
                 </div>
             </div>
@@ -2100,7 +2099,7 @@
             setTimeout(() => els.forEach(el => el.classList.add('in-view')), 2600);
         }
 
-        function setLang(lang) {
+        function setLang(lang, save = true) {
             uiLang = lang;
             const isDe = lang === 'de';
             document.documentElement.lang = isDe ? 'de' : 'en';
@@ -2110,11 +2109,33 @@
             document.querySelectorAll('[data-de]').forEach(el => {
                 el.innerHTML = isDe ? el.getAttribute('data-de') : el.getAttribute('data-en');
             });
+            // Keep dynamic demo counters synced when toggling language
+            const n = missedQueue.length;
+            const retryPill = document.getElementById('retryCountPill');
+            if (retryPill && n > 0) {
+                retryPill.textContent = isDe ? `${n} ${n === 1 ? 'Karte' : 'Karten'}` : `${n} ${n === 1 ? 'card' : 'cards'}`;
+            }
+            const doneStats = document.getElementById('doneStats');
+            if (doneStats && queue.length === 0 && n === 0) {
+                const acc = Math.round((firstAttemptCorrect / baseCards.length) * 100);
+                doneStats.textContent = isDe
+                    ? `${acc} % beim ersten Versuch · ${retryRoundsCount} Wiederholungsrunde(n)`
+                    : `${acc}% on first try · ${retryRoundsCount} retry round(s)`;
+            }
             setProBilling(proBillingMode);
+            if (save) { try { sessionStorage.setItem('voCabWebLang', lang); } catch (_) {} }
             positionNavPill(document.querySelector('.app-nav-item.active'), false);
         }
 
+        function restoreWebLang() {
+            try {
+                const saved = sessionStorage.getItem('voCabWebLang');
+                if (saved === 'en' || saved === 'de') setLang(saved, false);
+            } catch (_) {}
+        }
+
         restoreWebAccent();
+        restoreWebLang();
         initNavAndSlide();
         initBentoSpotlight();
         initScrollRevealFallback();
