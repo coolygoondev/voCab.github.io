@@ -168,7 +168,7 @@
     </main>
 
     <script>
-        function setLang(lang) {
+        function setLang(lang, save = true) {
             const de = document.getElementById('lang-de');
             const en = document.getElementById('lang-en');
             const btns = document.querySelectorAll('.lang-btn');
@@ -178,7 +178,12 @@
             btns[0].classList.toggle('active', isDe);
             btns[1].classList.toggle('active', !isDe);
             document.documentElement.lang = isDe ? 'de' : 'en';
+            if (save) { try { sessionStorage.setItem('voCabWebLang', lang); } catch (_) {} }
         }
+        try {
+            const saved = sessionStorage.getItem('voCabWebLang');
+            if (saved === 'en' || saved === 'de') setLang(saved, false);
+        } catch (_) {}
     </script>
 </body>
 </html>
