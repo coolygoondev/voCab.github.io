@@ -444,7 +444,14 @@
         }
         @media (max-width: 560px) {
             .gallery { grid-template-columns: 1fr; }
+            .btn-nav-dl { display: none; }
         }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-sm { padding: 9px 16px; font-size: 0.86rem; min-height: 40px; }
     </style>
 </head>
 <body>
@@ -452,9 +459,12 @@
     <header>
         <div class="wrap nav">
             <a href="index.html" class="brand logo" aria-label="voCab. Startseite">voCab<span class="dot">.</span></a>
-            <div class="lang-switch" role="tablist" aria-label="Language">
-                <button class="lang-btn active" onclick="setLang('de')">DE</button>
-                <button class="lang-btn" onclick="setLang('en')">EN</button>
+            <div class="nav-right">
+                <div class="lang-switch" role="tablist" aria-label="Language">
+                    <button class="lang-btn active" onclick="setLang('de')">DE</button>
+                    <button class="lang-btn" onclick="setLang('en')">EN</button>
+                </div>
+                <a href="index.html#download" class="btn btn-primary btn-sm btn-nav-dl" data-de="Download" data-en="Download">Download</a>
             </div>
         </div>
     </header>
@@ -620,7 +630,7 @@
 
     <footer>
         <div class="wrap foot-row">
-            <div>© 2026 <span class="logo">voCab<span class="dot">.</span></span> · <a href="mailto:coolygoondev@gmail.com">coolygoondev@gmail.com</a></div>
+            <div>© 2026 <span class="logo">voCab<span class="dot">.</span></span> · <a href="mailto:dev.justFlow@gmail.com">dev.justFlow@gmail.com</a></div>
             <div class="foot-links">
                 <a href="index.html" data-de="Start" data-en="Home">Start</a>
                 <a href="impressum.html" data-de="Impressum" data-en="Legal Notice">Impressum</a>
